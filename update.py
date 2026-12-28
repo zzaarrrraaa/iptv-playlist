@@ -16,11 +16,17 @@ def get(url,limit=16000000):
         return data
 def load(k):
     return json.loads(get('https://iptv-org.github.io/api/'+k+'.json',60000000))
-def sample(url,limit=196608):
-    if urlsplit(url).scheme not in ('http','https'): raise ValueError('unsupported protocol')
-    req=urllib.request.Request(url,headers={'Range':f'bytes=0-{limit-1}'})
-    with urllib.request.urlopen(req,timeout=10,context=context) as stream:
-        return stream.read(limit)
+def audible(data):
+    # Decode the default audio to mono PCM and require at least 250 ms of signal.
+    import array
+    result=subprocess.run(['ffmpeg','-nostdin','-v','error','-protocol_whitelist','pipe',
+        '-threads','1','-i','pipe:0','-map','0:a:0','-t','10','-ac','1','-ar','8000',
+        '-f','s16le','pipe:1'],input=data,capture_output=True,timeout=16)
+    pcm=array.array('h',result.stdout)
+    if len(pcm)<4000: return False
+    return sum(sum(y*y for y in pcm[k:k+400])>400*104**2
+               for k in range(0,len(pcm)-399,400))>=5
+
 def check(u,depth=0):
     if depth>1: raise ValueError('вложенный или циклический мастер')
     m=get(u,1500000).decode('utf-8-sig').strip()
@@ -38,29 +44,46 @@ def check(u,depth=0):
     header=get(urljoin(u,init[1])) if init else b''
     heights=[]
     for part in parts[-2:]:
-        data=get(part) if header else sample(part,524288)
+        data=get(part,24000000)
         # Parse untrusted segments in a separate process, with no network access.
         p=subprocess.run(['ffprobe','-v','error','-protocol_whitelist','pipe','-threads','1',
                           '-probesize','500000','-analyzeduration','1200000',
-                          '-show_entries','stream=codec_type,height','-of','json','pipe:0'],
+                          '-show_entries','stream=codec_type,height:stream_tags=language','-of','json','pipe:0'],
                          input=header+data,capture_output=True,timeout=10)
         streams=json.loads(p.stdout).get('streams',[])
         if not any(z.get('codec_type')=='audio' for z in streams): raise ValueError('нет аудио')
         height=max((z.get('height',0) for z in streams),default=0)
         if not height: raise ValueError('нет видео')
+        audio=next(z for z in streams if z.get('codec_type')=='audio')
+        language=audio.get('tags',{}).get('language','und').lower()
+        if language not in ('rus','ru','und',''): raise ValueError('другая аудиодорожка')
+        if not audible(header+data): raise ValueError('тишина или ошибка декодирования')
         heights.append(height)
         if len(heights)==1: first=data[:16384]
         elif data[:16384]==first: raise ValueError('одинаковые сегменты')
-    return min(heights),u
+    return min(heights),u,parts[-1]
 def probe(x):
     try:
-        h,u=check(x['url'])
+        h,u,last=check(x['url'])
         if not h and x['channel'] not in ['RadioRossii.ru','VestiFM.ru','Mayak.ru']: raise ValueError('нет видео')
-        x.update(height=h,play=u)
+        x.update(height=h,play=u,last=last,audible=True)
     except Exception as e: x['error']=str(e)
     print(x['channel'],x.get('height','skip'),flush=True)
     return x
 EXTRA='tvspas.mediacdn.ru rt-doc.rttv.com rt-rtd.rttv.com rt-glb.rttv.com chanson-video.hostingradio.ru hls-shansontv.cdnvideo.ru hls.shansontv.cdnvideo.ru hls-tvsoyuz.cdnvideo.ru live-maidantv.cdnvideo.ru live-saha.cdnvideo.ru live-stranafm.cdnvideo.ru live.stranafm.cdnvideo.ru qazsporttv-stream.qazcdn.com'.split()
+EXTRA.extend('''edge-tv-ll.facecast.io live-vgtrksmotrim.cdnvideo.ru cdn-evacoder-tv.facecast.io
+live2-aisttv.cdnvideo.ru live.mediacdn.ru live.dc.beltelecom.by ngtrk.dc.beltelecom.by
+edge59.dc.beltelecom.by live-bigasia.cdnvideo.ru bsttv.bonus-tv.ru russian-liveali.cgtn.com
+cdn.1tvcrimea.ru dagestan.mediacdn.ru donmedia.bonus-tv.ru hls-eniseytv.cdnvideo.ru
+balancer.facecast.io live.guberniatv.cdnvideo.ru live-tvhope.cdnvideo.ru tvhope.cdnvideo.ru
+ingushetia.mediacdn.ru igi-hls.cdnvideo.ru cdn-01.bonus-tv.ru sevas.1tvcrimea.ru
+live1.1tvcrimea.ru stream.tvbelgorod.ru hls.volgograd1vtv.cdnvideo.ru live-nikatv.cdnvideo.ru
+live-vestinn.cdnvideo.ru live-ntm13.cdnvideo.ru osir.mediacdn.ru tv-streaming.bsh.ru
+origin5.mediacdn.ru radm.mediacdn.ru online-video.rbc.ru hls.tva.cdnvideo.ru
+simf.1tvcrimea.ru tv.mediacdn.ru svoetv.mediacdn.ru live-tdk42kz.cdnvideo.ru
+krasnodar.mediacdn.ru live-tvkrasnodar.cdnvideo.ru live.tkr.cdnvideo.ru
+live-tolknews.cdnvideo.ru rusbrics.mediacdn.ru tvc-hls.cdnvideo.ru air.tvk6.ru
+wl.tvrain.tv live-ugratv.cdnvideo.ru yaroslavl.mediacdn.ru tvzvezda.bonus-tv.ru'''.split())
 # Public FAST delivery networks, local television and government broadcast hosts.
 networks=set('amagi.tv wurl.tv wurl.com cablecast.tv telvue.com frequency.stream stingray.com streamhoster.com live-tv.cloud tustreaming.cl dps.live mdstrm.com hostlagarto.com goliveafrica.media wns.live wowza.com bozztv.com streamlock.net'.split())
 networks.update('3catdirectes.cat iptv-playoutcenter.de infomaniak.com mncdn.com msvdn.net ercdn.net getstreamhosting.com essastream.com ejeserver.com emisoras.tv jmvstream.com kwikmotion.com castr.net opencaster.com persiana.live gestec-video.com streamhispanatv.net 5centscdn.com itworkscdn.net artidijitalmedya.com'.split())
@@ -71,24 +94,59 @@ def public_cdn(c,h,u,base):
     return any(len(key(k))>=4 and key(k) in key(u.split('://')[1]) for k in [c['name'],c['id'].split('.')[0]])
 def candidates(load):
     channels={c['id']:c for c in load('channels') if not c['closed'] and not c['is_nsfw']}
-    langs={f['channel'] for f in load('feeds') if 'rus' in f['languages']}
+    langs={(f['channel'],f['id']) for f in load('feeds') if f['languages']==['rus']}
     pool={}
     for s in load('streams'):
         i=s['channel']
-        if i not in channels or s['referrer'] or s['user_agent']: continue
+        if (i,s['feed']) not in langs or i not in channels or s['referrer'] or s['user_agent']: continue
         c=channels[i]
         u=s['url']
         h=urlsplit(u).hostname or ''
         w=(urlsplit(c['website'] or '').hostname or '').removeprefix('www.')
         base='.'.join(h.split('.')[-2:])
-        if not (u.startswith('https://') or (u.startswith('http://') and i in ('Mir24.ru','MirBelogorya.ru','Tooku.ru','CTNLiveStream2.us'))) or '?' in u or not u.endswith('.m3u8'): continue
+        if not (u.startswith('https://') or u.startswith('http://')) or '?' in u or not u.endswith('.m3u8'): continue
         if re.search(r'/vgtrk/(?!0/).*/russia|antenna-tv|thatsoretro|toonamiaftermath|botflix|denvs|30a-tv|patefona|tvpro-online|a21network|rutvkids|moymir|ntv-spb|plus\d|dubl\d|/ntv[1-9]|/vgtrk/[1-9]',u):continue
         own=w and '.' in w and (h==w or h.endswith('.'+w))
         if not (own or public_cdn(c,h,u,base) or base in networks or h in EXTRA or h in 'live-gtrk.smotrim.ru stream.smotrim.ru live.smotrim.ru cdn.ntv.ru hls.mirtv.cdnvideo.ru bridgemedia-hls.cdnvideo.ru'.split()):continue
-        pool[u]=dict(channel=i,url=u,name=c['name'],alt=c['alt_names'],cats=c['categories'],site=c['website'],rus=i in langs,country=c['country'],quality=s.get('quality') or '',source='site' if own else base)
+        pool[u]=dict(channel=i,url=u,name=c['name'],alt=c['alt_names'],cats=c['categories'],site=c['website'],rus=True,feed=s['feed'],country=c['country'],quality=s.get('quality') or '',source='site' if own else base)
     return list(pool.values())
 EPG='https://epg.one/edem.xml.gz'
-mapping="""Russia1 711 Россия 1
+mapping="""360 2265 360°
+360News 4458 360 Новости
+RBKTV 743 РБК
+AISTTV 5816 Аист
+Afontovo 7879 Афонтово
+Arkhyz24 2157 Архыз 24
+BigAsia 2417 Большая Азия
+BST 2464 БСТ
+Crimea24 2474 Крым 24
+Dagestan 7710 РГВК Дагестан
+Don24 - Дон 24
+Enisey 5819 Енисей
+Groznyj 2169 Грозный
+GuberniaSamara - Губерния Самара
+HopeChannelRussia 1732 Надежда
+Ingushetia - Ингушетия
+Izvestia 2271 Известия
+KrikTV 2032 Крик ТВ
+NikaTV - Ника ТВ
+OsetiyaIryston 5808 Осетия Ирыстон
+ProBusiness 2753 Про Бизнес
+Prodvizhenie 2297 Продвижение
+RadostMoya 2287 Радость моя
+RTDocumentary 2295 RT Д
+RZDTV - РЖД ТВ
+Solnce 7669 Солнце
+SvoyoTV 11704 Своё ТВ
+TelekanalKrasnodar - Краснодар
+Tolk - Толк
+TVBRICSRussian - ТВ БРИКС
+TVCentr 649 ТВ Центр
+TVK 5821 ТВК Красноярск
+UgraTV 4640 Югра
+YaPervyy 88051 ЯПервый
+ZvezdaPlus 4661 Звезда Плюс
+Russia1 711 Россия 1
 Russia24 1683 Россия 24
 RussiaK 187 Россия К
 NTV 162 НТВ
@@ -151,10 +209,11 @@ Nevskiy - НТВ Невский
 Skorayapomoshch - НТВ Скорая помощь
 SamaraGIS - Самара ГИС
 Istoki - Истоки
-Gorodskoytelekanal - Городской телеканал
+Gorodskoytelekanal 6752 Городской телеканал
 RTRPlaneta - РТР Планета"""
 names={k+'.ru':(v,n) for k,v,n in (line.split(' ',2) for line in mapping.splitlines())}
-names['QazSport.kz']=('7509','Qazsport')
+names.update({'CGTNRussian.cn':('2268','CGTN Русский'),'EuronewsRussian.fr':('2266','Euronews Русский'),
+              'Belarus5.by':('2541','Беларусь 5'),'TVRain.nl':('2399','Дождь')})
 def logo(item):
     i,urls=item
     for u in urls:
@@ -177,28 +236,19 @@ def guide():
     ids={v for v,n in names.values()}
     with gzip.GzipFile(fileobj=src) as f:
         for _,e in ET.iterparse(f):
+            if e.tag=='title': continue
             if e.tag=='programme':
                 v=e.get('channel')
                 if v in ids and v not in active:
                     try:
                         a,b=[datetime.strptime(e.get(k),'%Y%m%d%H%M%S %z') for k in ('start','stop')]
-                        if a<=now<b: active.add(v)
+                        title=(e.findtext('title') or '').strip()
+                        if a<=now<b and title and not re.search('нет данных|нет информации|программа отсутствует|профилактика|no (data|information)',title,re.I):
+                            active.add(v)
                     except (ValueError,TypeError): pass
             e.clear()
     if not active: raise ValueError('Нет текущей программы XMLTV')
     return active
-def recheck(u):
-    try:
-        playlist=get(u,1500000).decode('utf-8-sig').strip()
-        if not playlist.startswith('#EXTM3U') or re.search('#EXT-X-(KEY|SESSION-KEY|ENDLIST)',playlist): return False
-        parts=[x.strip() for x in playlist.splitlines() if x.strip() and not x.startswith('#')]
-        if len(set(parts))<2: return False
-        part=urljoin(u,parts[-1])
-        if urlsplit(part).scheme not in ('https','http'):return False
-        chunk=sample(part,32768)
-        return len(chunk)>=4096 and not chunk.lstrip().startswith((b'<',b'{',b'#'))
-    except Exception: return False
-
 def confirm(rows):
     by={}
     for x in rows:
@@ -206,7 +256,8 @@ def confirm(rows):
     def repeat(options):
         for x in sorted(options,key=lambda y:(y['height'],y['play'].startswith('https:')),reverse=True):
             try:
-                if recheck(x['play']):
+                h,_,last=check(x['play'])
+                if h==x['height'] and last!=x['last']:
                     x['confirmed']=True
                     return
                 x['repeat_error']='повторная загрузка не удалась'
@@ -217,6 +268,9 @@ groups='Федеральные|Региональные|Кино и сериал
 def group(x):
     k=x['channel'].split('.')[0]
     if x['height']>=2160: return 14
+    if k in ('TVCentr','360'): return 0
+    if k in ('RBKTV','Izvestia','360News','CGTNRussian','EuronewsRussian','TVRain'): return 6
+    if k in ('Solnce','RadostMoya'): return 5
     if k in ('StranaFM','Maidan','MuzSoyuz','ShansonTV'): return 7
     if k in ('Spas','Soyuz'): return 9
     if k=='RTDocumentary': return 10
@@ -259,18 +313,13 @@ def render(rows,icons,active):
         addresses.add(address)
         titles.add(label)
         x['published_url']=address
-        line=f'#EXTINF:-1 tvg-id="{v if has else i}" tvg-name="{n}" tvg-logo="{pic}" group-title="{x["group"]}",{n}\n{address}\n'
+        line=f'#EXTINF:-1 tvg-language="Russian" tvg-id="{v if has else i}" tvg-name="{n}" tvg-logo="{pic}" group-title="{x["group"]}",{n}\n{address}\n'
         entries.append((not x['rus'],group(x),n,line,bool(has and pic)))
     entries.sort()
     header=f'#EXTM3U url-tvg="{EPG}" x-tvg-url="{EPG}"\n'
-    secure=[e for e in entries if e[3].splitlines()[-1].startswith('https://')]
-    if Path('playlist.m3u').exists():
-        old_size=Path('playlist.m3u').read_text().count('#EXTINF:')
-        if len(secure)<old_size*0.75 or (old_size>=1001 and len(secure)<1001):
-            raise RuntimeError('Массовый сбой проверки, сохранена предыдущая версия')
-    if not secure: raise RuntimeError('Нет HTTPS-потоков')
     strict=[e for e in entries if e[-1]]
-    if not strict: raise RuntimeError('Пустой основной список, предыдущая версия сохранена')
+    secure=[e for e in strict if e[3].splitlines()[-1].startswith('https://')]
+    if len(secure)<5: raise RuntimeError('Слишком мало каналов с EPG, предыдущая версия сохранена')
     stamp=datetime.now(timezone.utc).isoformat()
     changes=[stamp]
     for file,items in [('guide.m3u',strict),('playlist.m3u',secure),('extended.m3u',entries)]:
@@ -300,6 +349,7 @@ def batch(index,total):
     with cf.ThreadPoolExecutor(16) as ex:
         rows=list(ex.map(one,pool))
     icons=logos({x['channel'] for x in rows if 'play' in x})
+    time.sleep(14)
     confirm(rows)
     print('Проверено',len(rows),'подтверждено',sum(bool(x.get('confirmed')) for x in rows))
     Path(f'part-{index}.json').write_text(json.dumps([rows,icons]))
