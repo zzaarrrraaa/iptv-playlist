@@ -1,0 +1,171 @@
+#EXTM3U url-tvg="https://epg.one/edem.xml.gz" x-tvg-url="https://epg.one/edem.xml.gz"
+#EXTINF:-1 tvg-id="162" tvg-name="НТВ" tvg-logo="https://epg.one/img/162.png" group-title="Федеральные",НТВ
+https://cdn-dvr.ntv.ru/ntv0_hd/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="711" tvg-name="Россия 1" tvg-logo="https://epg.one/img/711.png" group-title="Федеральные",Россия 1
+https://live.smotrim.ru/vgtrk/0/russia1-hd/1080p.m3u8
+#EXTINF:-1 tvg-id="187" tvg-name="Россия К" tvg-logo="https://epg.one/img/187.png" group-title="Федеральные",Россия К
+https://live.smotrim.ru/vgtrk/0/kultura-hd/index.m3u8
+#EXTINF:-1 tvg-id="Arktika24.ru" tvg-name="Арктика 24" tvg-logo="https://i.imgur.com/kmbdyr6.png" group-title="Региональные",Арктика 24
+https://live-gtrk.smotrim.ru/vgtrk/arhangelsk/arktika24-hd/index.m3u8
+#EXTINF:-1 tvg-id="Bashkortostan24.ru" tvg-name="Башкортостан 24" tvg-logo="https://i.imgur.com/s34Wtz6.png" group-title="Региональные",Башкортостан 24
+https://live-gtrk.smotrim.ru/vgtrk/ufa/bashkortostan24-hd/index.m3u8
+#EXTINF:-1 tvg-id="Volgograd24.ru" tvg-name="Волгоград 24" tvg-logo="https://i.imgur.com/gFMnaU5.png" group-title="Региональные",Волгоград 24
+https://live-gtrk.smotrim.ru/vgtrk/volgograd/volgograd24-hd/index.m3u8
+#EXTINF:-1 tvg-id="Vostok24.ru" tvg-name="Восток 24" tvg-logo="https://epg.one/img/7705.png" group-title="Региональные",Восток 24
+https://live-gtrk.smotrim.ru/vgtrk/vladivostok/vostok24-hd/index.m3u8
+#EXTINF:-1 tvg-id="Zapad24.ru" tvg-name="Запад 24" tvg-logo="https://i.imgur.com/HerCP0u.png" group-title="Региональные",Запад 24
+https://live-gtrk.smotrim.ru/vgtrk/kaliningrad/zapad24-hd/index.m3u8
+#EXTINF:-1 tvg-id="Istoki.ru" tvg-name="Истоки" tvg-logo="https://istoki.tv/local/templates/istoki_new/img/logo.png" group-title="Региональные",Истоки
+https://istoki.tv/live/stream1/playlist.m3u8
+#EXTINF:-1 tvg-id="Kavkaz24.ru" tvg-name="Кавказ 24" tvg-logo="https://i.imgur.com/DyJw1Pi.png" group-title="Региональные",Кавказ 24
+https://live-gtrk.smotrim.ru/vgtrk/stavropol/kavkaz24-hd/track_101_93b61749/chunklist.m3u8
+#EXTINF:-1 tvg-id="2308" tvg-name="Москва Доверие" tvg-logo="https://epg.one/img/2308.png" group-title="Региональные",Москва Доверие
+https://stream.smotrim.ru/hls2/doverie/playlist_3.m3u8
+#EXTINF:-1 tvg-id="NVKSakha.ru" tvg-name="НВК Саха" tvg-logo="https://epg.one/img/7699.png" group-title="Региональные",НВК Саха
+https://live-saha.cdnvideo.ru/saha/saha/playlist.m3u8
+#EXTINF:-1 tvg-id="NizhniyNovgorod24.ru" tvg-name="Нижний Новгород 24" tvg-logo="https://i.imgur.com/ZWgPVIC.png" group-title="Региональные",Нижний Новгород 24
+https://live-gtrk.smotrim.ru/vgtrk/nigniynovgorod/nigniynovgorod24-hd/index.m3u8
+#EXTINF:-1 tvg-id="Samara24.ru" tvg-name="Самара 24" tvg-logo="https://epg.one/img/7694.png" group-title="Региональные",Самара 24
+https://live-gtrk.smotrim.ru/vgtrk/samara/samara24-hd/index.m3u8
+#EXTINF:-1 tvg-id="SamaraGIS.ru" tvg-name="Самара ГИС" tvg-logo="" group-title="Региональные",Самара ГИС
+https://tv.samaragis.ru/new/new/tracks-v1a1/0/stream.m3u8
+#EXTINF:-1 tvg-id="690" tvg-name="Санкт-Петербург" tvg-logo="https://epg.one/img/690.png" group-title="Региональные",Санкт-Петербург
+https://stream.smotrim.ru/hls2/ext_spbtv/playlist_5.m3u8
+#EXTINF:-1 tvg-id="Sibir24.ru" tvg-name="Сибирь 24" tvg-logo="https://epg.one/img/9079.png" group-title="Региональные",Сибирь 24
+https://live-gtrk.smotrim.ru/vgtrk/krasnoyarsk/sibir24-hd/index.m3u8
+#EXTINF:-1 tvg-id="S1.ru" tvg-name="Сургут 1" tvg-logo="https://epg.one/img/6792.png" group-title="Региональные",Сургут 1
+https://sitv.ru/hls/stv.m3u8
+#EXTINF:-1 tvg-id="6791" tvg-name="Сургут 86" tvg-logo="https://epg.one/img/6791.png" group-title="Региональные",Сургут 86
+https://sitv.ru/hls/s86.m3u8
+#EXTINF:-1 tvg-id="Balabol.ru" tvg-name="НТВ Балабол" tvg-logo="https://epg.one/img/93277.png" group-title="Кино и сериалы",НТВ Балабол
+https://cdn-dvr.ntv.ru/Balabol/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="Nevskiy.ru" tvg-name="НТВ Невский" tvg-logo="https://cdn2-static.ntv.ru/home/promo/24740/nevski_llive.jpg" group-title="Кино и сериалы",НТВ Невский
+https://cdn-dvr.ntv.ru/Nevskiy/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="Perviyotdel.ru" tvg-name="НТВ Первый отдел" tvg-logo="https://cdn2-static.ntv.ru/home/promo/24740/perv_otdel_llive.jpg" group-title="Кино и сериалы",НТВ Первый отдел
+https://cdn-dvr.ntv.ru/Perviy_otdel/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="5minuttishiny.ru" tvg-name="НТВ Пять минут тишины" tvg-logo="https://epg.one/img/9182.png" group-title="Кино и сериалы",НТВ Пять минут тишины
+https://cdn-dvr.ntv.ru/5_minut_tishiny/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="Pes.ru" tvg-name="НТВ Пёс" tvg-logo="https://cdn2-static.ntv.ru/home/promo/24740/pes_llive.jpg" group-title="Кино и сериалы",НТВ Пёс
+https://cdn-dvr.ntv.ru/Pes/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="1754" tvg-name="НТВ Сериал" tvg-logo="https://epg.one/img/1754.png" group-title="Кино и сериалы",НТВ Сериал
+https://cdn.ntv.ru/th_serial/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="Skorayapomoshch.ru" tvg-name="НТВ Скорая помощь" tvg-logo="https://cdn2-static.ntv.ru/home/promo/24740/skoraya_pom_llive.jpg" group-title="Кино и сериалы",НТВ Скорая помощь
+https://cdn-dvr.ntv.ru/Skoraja_pomosh/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="2041" tvg-name="НТВ Хит" tvg-logo="https://epg.one/img/2041.png" group-title="Кино и сериалы",НТВ Хит
+https://cdn.ntv.ru/th_hit/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="9185" tvg-name="НТВ Шеф" tvg-logo="https://epg.one/img/9185.png" group-title="Кино и сериалы",НТВ Шеф
+https://cdn-dvr.ntv.ru/Shef/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="Smotrim100Gorkogo.ru" tvg-name="Смотрим 100% Горького" tvg-logo="https://cdn.smotrim.ru/photobank/prod/large/156/126/56.jpg" group-title="Кино и сериалы",Смотрим 100% Горького
+https://stream.smotrim.ru/hls2/fasttv07/playlist_3.m3u8
+#EXTINF:-1 tvg-id="Smotrim100Klassika.ru" tvg-name="Смотрим 100% Классика" tvg-logo="https://i.imgur.com/aASNpKq.png" group-title="Кино и сериалы",Смотрим 100% Классика
+https://stream.smotrim.ru/hls2/fasttv03/playlist_3.m3u8
+#EXTINF:-1 tvg-id="Smotrim100Lyubov.ru" tvg-name="Смотрим 100% Любовь" tvg-logo="https://i.imgur.com/4EFh0nu.png" group-title="Кино и сериалы",Смотрим 100% Любовь
+https://stream.smotrim.ru/hls2/fasttv01/playlist_2.m3u8
+#EXTINF:-1 tvg-id="Smotrim100Serial.ru" tvg-name="Смотрим 100% Сериал" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/157/380/60.jpg" group-title="Кино и сериалы",Смотрим 100% Сериал
+https://stream.smotrim.ru/hls3/fasttv10/playlist_1.m3u8
+#EXTINF:-1 tvg-id="TVEStar.es" tvg-name="TVE Star" tvg-logo="https://i.ibb.co/j98NY8Mr/starcolor.png" group-title="Кино и сериалы",TVE Star
+https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/star_main_1080.m3u8
+#EXTINF:-1 tvg-id="QazSport.kz" tvg-name="Qazsport" tvg-logo="https://epg.one/img/7509.png" group-title="Спорт",Qazsport
+https://qazsporttv-stream.qazcdn.com/qazsporttv/qazsporttv/tracks-v4a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="Balastan.kg" tvg-name="Balastan" tvg-logo="https://i.imgur.com/D5ylCiX.png" group-title="Детские",Balastan
+https://stream.utrk.kg/tv/balastan/playlist.m3u8
+#EXTINF:-1 tvg-id="740" tvg-name="Карусель" tvg-logo="https://epg.one/img/740.png" group-title="Детские",Карусель
+https://stream.smotrim.ru/hls2/karusel/playlist_3.m3u8
+#EXTINF:-1 tvg-id="Smotrim100Detskoe.ru" tvg-name="Смотрим 100% Детское" tvg-logo="https://i.imgur.com/1hsNeTa.png" group-title="Детские",Смотрим 100% Детское
+https://stream.smotrim.ru/hls2/fasttv05/playlist_3.m3u8
+#EXTINF:-1 tvg-id="PBSKids.us" tvg-name="PBS Kids" tvg-logo="https://i.imgur.com/fg8c9WK.png" group-title="Детские",PBS Kids
+https://livestream.pbskids.org/out/v1/14507d931bbe48a69287e4850e53443c/est_2.m3u8
+#EXTINF:-1 tvg-id="334" tvg-name="Москва 24" tvg-logo="https://epg.one/img/334.png" group-title="Новости",Москва 24
+https://stream.smotrim.ru/hls2/moscow_24/playlist_3.m3u8
+#EXTINF:-1 tvg-id="1683" tvg-name="Россия 24" tvg-logo="https://epg.one/img/1683.png" group-title="Новости",Россия 24
+https://live.smotrim.ru/vgtrk/0/russia24-hd/1080p.m3u8
+#EXTINF:-1 tvg-id="24Horas.es" tvg-name="24 Horas" tvg-logo="https://i.ibb.co/21sXZ3GT/24h.png" group-title="Новости",24 Horas
+https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr_720.m3u8
+#EXTINF:-1 tvg-id="24HorasCanarias.es" tvg-name="24 Horas Canarias" tvg-logo="https://i.ibb.co/21sXZ3GT/24h.png" group-title="Новости",24 Horas Canarias
+https://rtvelivestream.rtve.es/rtvesec/can/24h_can_main_dvr_720.m3u8
+#EXTINF:-1 tvg-id="24HorasCatalunya.es" tvg-name="24 Horas Catalunya" tvg-logo="https://i.ibb.co/21sXZ3GT/24h.png" group-title="Новости",24 Horas Catalunya
+https://rtvelivestream.rtve.es/rtvesec/cat/24h_cat_main_dvr_720.m3u8
+#EXTINF:-1 tvg-id="BloombergTV.us" tvg-name="Bloomberg TV" tvg-logo="https://i.imgur.com/OuogLHx.png" group-title="Новости",Bloomberg TV
+https://liveprodusphoenixeast.global.ssl.fastly.net/USPhx-HD/Channel-TX-USPhx-AWS-virginia-1/Source-USPhx-16k-1-s6lk2-BP-07-02-81ykIWnsMsg_live.m3u8
+#EXTINF:-1 tvg-id="CBSNews247.us" tvg-name="CBS News 24/7" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/CBS_News_247_logo.svg/960px-CBS_News_247_logo.svg.png" group-title="Новости",CBS News 24/7
+https://cbsn-us-vtt.cbsnstream.cbsnews.com/out/v1/ef868690d34144509eda696884bf1619/master_7.m3u8
+#EXTINF:-1 tvg-id="FoxWeather.us" tvg-name="Fox Weather" tvg-logo="https://lh3.googleusercontent.com/_MLPVWviF17NG-_Wrd0M-nCTeBMBmimUp21LMqSfayg0UGbxQw8NQtk2R8pI3FAVHwdAcs67_5_hXQ" group-title="Новости",Fox Weather
+https://247wlive.foxweather.com/stream/index_1280x720.m3u8
+#EXTINF:-1 tvg-id="France24.fr" tvg-name="France 24" tvg-logo="https://dtil.tmsimg.com/assets/s159111_ld_h15_aa.png?lock=720x540" group-title="Новости",France 24
+https://live.france24.com/hls/live/2037222-b/F24_AR_HI_HLS/master_5000.m3u8
+#EXTINF:-1 tvg-id="NTDTV.us" tvg-name="NTD TV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/9/9d/KCNS_logo.png" group-title="Новости",NTD TV
+https://live.ntdtv.com/uwlive990/playlist.m3u8
+#EXTINF:-1 tvg-id="NTDTVChina.us" tvg-name="NTD TV China" tvg-logo="https://i.imgur.com/OpWTWdh.png" group-title="Новости",NTD TV China
+https://live.ntdtv.com/cnlive900/playlist.m3u8
+#EXTINF:-1 tvg-id="WeatherNation.us" tvg-name="WeatherNation" tvg-logo="https://i.imgur.com/XP817GN.png" group-title="Новости",WeatherNation
+https://stream.weathernationtv.com/WNTVStirr_eokxldieulowixkdimn/ND1/playlistSCTE35.m3u8
+#EXTINF:-1 tvg-id="Maidan.ru" tvg-name="Майдан" tvg-logo="https://i.imgur.com/C8CCjZK.png" group-title="Музыкальные",Майдан
+https://live-maidantv.cdnvideo.ru/maidantv/maidantv.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="MuzSoyuz.ru" tvg-name="МузСоюз" tvg-logo="https://epg.one/img/2413.png" group-title="Музыкальные",МузСоюз
+https://hls-tvsoyuz.cdnvideo.ru/tvsoyuz2/muzsoyuz.6fw0-58xp-acts-esy0/playlist.m3u8
+#EXTINF:-1 tvg-id="StranaFM.ru" tvg-name="Страна FM" tvg-logo="https://epg.one/img/5369.png" group-title="Музыкальные",Страна FM
+https://live-stranafm.cdnvideo.ru/stranafm/smil:stranafm.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="2278" tvg-name="Шансон ТВ" tvg-logo="https://epg.one/img/2278.png" group-title="Музыкальные",Шансон ТВ
+https://hls-shansontv.cdnvideo.ru/shansontv/smil:shansontv.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="1753" tvg-name="НТВ Право" tvg-logo="https://epg.one/img/1753.png" group-title="Развлекательные",НТВ Право
+https://cdn.ntv.ru/th_pravo/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="Smotrim100Muzhskoe.ru" tvg-name="Смотрим 100% Мужское" tvg-logo="https://i.imgur.com/UY3fjYU.png" group-title="Развлекательные",Смотрим 100% Мужское
+https://stream.smotrim.ru/hls2/fasttv02/playlist_3.m3u8
+#EXTINF:-1 tvg-id="Smotrim100Prazdnik.ru" tvg-name="Смотрим 100% Праздник" tvg-logo="https://i.imgur.com/NEcqFse.png" group-title="Развлекательные",Смотрим 100% Праздник
+https://stream.smotrim.ru/hls2/fasttv04/playlist_3.m3u8
+#EXTINF:-1 tvg-id="Smotrim100Talkshow.ru" tvg-name="Смотрим 100% Ток-шоу" tvg-logo="https://cdn.smotrim.ru/photobank/prod/large/156/431/82.jpg" group-title="Развлекательные",Смотрим 100% Ток-шоу
+https://stream.smotrim.ru/hls2/fasttv09/playlist_3.m3u8
+#EXTINF:-1 tvg-id="Smotrim100k1.ru" tvg-name="Сто к одному" tvg-logo="https://cdn.smotrim.ru/photobank/prod/large/156/263/96.jpg" group-title="Развлекательные",Сто к одному
+https://stream.smotrim.ru/hls2/fasttv08/playlist_2.m3u8
+#EXTINF:-1 tvg-id="Smotrim100Fakty.ru" tvg-name="Смотрим 100% Факты" tvg-logo="https://i.imgur.com/dB3cJzO.png" group-title="Познавательные",Смотрим 100% Факты
+https://stream.smotrim.ru/hls2/fasttv06/playlist_3.m3u8
+#EXTINF:-1 tvg-id="2448" tvg-name="Союз" tvg-logo="https://epg.one/img/2448.png" group-title="Познавательные",Союз
+https://hls-tvsoyuz.cdnvideo.ru/tvsoyuz/soyuz/playlist.m3u8
+#EXTINF:-1 tvg-id="2141" tvg-name="Спас" tvg-logo="https://epg.one/img/2141.png" group-title="Познавательные",Спас
+https://tvspas.mediacdn.ru/cdn/spas/tracks-v1a1/mono.ts.m3u8
+#EXTINF:-1 tvg-id="3ABNRussia.ru" tvg-name="Три Ангела" tvg-logo="https://i.imgur.com/4fhBbam.png" group-title="Познавательные",Три Ангела
+https://hls.tv.3angels.ru/stream/HQ.m3u8
+#EXTINF:-1 tvg-id="UniverTV.ru" tvg-name="Универ ТВ" tvg-logo="https://i.imgur.com/r3u0mxr.png" group-title="Познавательные",Универ ТВ
+https://cdn.universmotri.ru/live/smil:univer.smil/playlist.m3u8
+#EXTINF:-1 tvg-id="NRWision.de" tvg-name="NRWision" tvg-logo="https://i.imgur.com/RkF2Kmx.png" group-title="Познавательные",NRWision
+https://fms.nrwision.de/live/ngrp:livestreamHD.stream/playlist.m3u8
+#EXTINF:-1 tvg-id="PBS.us" tvg-name="PBS" tvg-logo="https://i.imgur.com/O1zzAvh.png" group-title="Познавательные",PBS
+https://kqeddt2.lls.pbs.org/kqeddt2-hls_1080p.m3u8
+#EXTINF:-1 tvg-id="RTDocumentary.ru" tvg-name="RT Documentary" tvg-logo="https://i.imgur.com/aeu5zIC.png" group-title="Документальные",RT Documentary
+https://rt-doc.rttv.com/dvr/rtdru/rtdru1080/index.m3u8
+#EXTINF:-1 tvg-id="BloombergOriginals.us" tvg-name="Bloomberg Originals" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/Bloomberg_Originals.png" group-title="Документальные",Bloomberg Originals
+https://live-qt-primary.global.ssl.fastly.net/qt/Channel-QT-TX-AWS-virginia-2/Source-QT-10M-2-sn9jy9-BP-07-02-oNnPi5xc6sq_live.m3u8
+#EXTINF:-1 tvg-id="Madaniyat.kg" tvg-name="Madaniyat" tvg-logo="https://i.imgur.com/nMbzmos.png" group-title="Международные",Madaniyat
+https://stream.utrk.kg/tv/madanyat/playlist.m3u8
+#EXTINF:-1 tvg-id="Moldova1.md" tvg-name="Moldova 1" tvg-logo="https://i.imgur.com/ZbQY56v.png" group-title="Международные",Moldova 1
+https://v0.trm.md/static/streaming-playlists/hls/9b79338b-1870-4cd7-91d4-0f6ce5cac7ca/0.m3u8
+#EXTINF:-1 tvg-id="Moldova2.md" tvg-name="Moldova 2" tvg-logo="https://i.imgur.com/Hv6Nk8A.png" group-title="Международные",Moldova 2
+https://v0.trm.md/static/streaming-playlists/hls/d5fafab0-9c37-4746-9e7a-b2d6c0427015/0.m3u8
+#EXTINF:-1 tvg-id="Simon.ua" tvg-name="Simon" tvg-logo="https://i.imgur.com/FfYVCJC.png" group-title="Международные",Simon
+https://hls.simon.ua/live-HD/live/playlist.m3u8
+#EXTINF:-1 tvg-id="UTRK.kg" tvg-name="UTRK" tvg-logo="https://i.ibb.co/VJ7cPRH/Xp5clCA.png" group-title="Международные",UTRK
+https://stream.utrk.kg/tv/utrk2026/playlist.m3u8
+#EXTINF:-1 tvg-id="Ulytau.kz" tvg-name="Ulytau" tvg-logo="https://i.imgur.com/jTL6TvC.png" group-title="Международные",Ulytau
+https://ulytau.tv/hls/stream_720p.m3u8
+#EXTINF:-1 tvg-id="La1.es" tvg-name="La 1" tvg-logo="https://i.ibb.co/MxJNPHsn/La-1.png" group-title="Международные",La 1
+https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr_720.m3u8
+#EXTINF:-1 tvg-id="La1Canarias.es" tvg-name="La 1 Canarias" tvg-logo="https://i.ibb.co/MxJNPHsn/La-1.png" group-title="Международные",La 1 Canarias
+https://rtvelivestream.rtve.es/rtvesec/can/la1_can_main_720.m3u8
+#EXTINF:-1 tvg-id="La1Catalunya.es" tvg-name="La 1 Catalunya" tvg-logo="https://i.ibb.co/MxJNPHsn/La-1.png" group-title="Международные",La 1 Catalunya
+https://rtvelivestream.rtve.es/rtvesec/cat/la1_cat_main_720.m3u8
+#EXTINF:-1 tvg-id="OKKiel.de" tvg-name="OK Kiel" tvg-logo="https://i.imgur.com/eToHabX.png" group-title="Международные",OK Kiel
+https://live-cdn.oksh.de/play/hls/kieltv/index.m3u8
+#EXTINF:-1 tvg-id="RNEparatodos.es" tvg-name="RNE para todos" tvg-logo="https://i.ibb.co/dsgrWTP8/fast-rneaudioparatodos-nac.png" group-title="Международные",RNE para todos
+https://rtvelivestream.rtve.es/rtvesec/rne/rne_para_todos_main_720.m3u8
+#EXTINF:-1 tvg-id="TVEInternacionalEurope.es" tvg-name="TVE Internacional Europe" tvg-logo="https://i.ibb.co/RpKLCMvp/tve.png" group-title="Международные",TVE Internacional Europe
+https://rtvelivestream-rtveplayplus.rtve.es/rtvesec/int/tvei_eu_main_1080.m3u8
+#EXTINF:-1 tvg-id="VestiFM.ru" tvg-name="Вести ФМ" tvg-logo="https://i.imgur.com/ZBHqSZj.png" group-title="Радио",Вести ФМ
+https://stream.smotrim.ru/hls2/vesti_fm/playlist_4.m3u8
+#EXTINF:-1 tvg-id="GovoritMoskva.ru" tvg-name="Говорит Москва" tvg-logo="https://i.imgur.com/z2mxf3E.png" group-title="Радио",Говорит Москва
+https://video.govoritmoskva.ru/rufm/tracks-v1a1/mono.m3u8
+#EXTINF:-1 tvg-id="Radio1.ru" tvg-name="Радио 1" tvg-logo="https://radiopotok.ru/f/station/512/1812.png" group-title="Радио",Радио 1
+https://stream.radio1.ru/memfs/49dee7fe-77ba-4e6b-8cdc-fa840535b242.m3u8
+#EXTINF:-1 tvg-id="RadioRossii.ru" tvg-name="Радио России" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Radio_Rossii_logo.svg/1920px-Radio_Rossii_logo.svg.png" group-title="Радио",Радио России
+https://stream.smotrim.ru/hls2/radio_rus/playlist_4.m3u8
+#EXTINF:-1 tvg-id="Radio3.es" tvg-name="Radio 3" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1b/RNE_Radio_3_2026.svg/500px-RNE_Radio_3_2026.svg.png" group-title="Радио",Radio 3
+https://rtvelivestream.rtve.es/rtvesec/rne/rne3_main_720.m3u8

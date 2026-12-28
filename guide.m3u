@@ -1,8 +1,10 @@
 #EXTM3U url-tvg="https://epg.one/edem.xml.gz" x-tvg-url="https://epg.one/edem.xml.gz"
+#EXTINF:-1 tvg-id="405" tvg-name="Звезда" tvg-logo="https://epg.one/img/405.png" group-title="Федеральные",Звезда
+https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8
 #EXTINF:-1 tvg-id="162" tvg-name="НТВ" tvg-logo="https://epg.one/img/162.png" group-title="Федеральные",НТВ
-https://cdn-dvr.ntv.ru/ntv0_hd/tracks-v1a1/mono.ts.m3u8
+https://cdn.ntv.ru/ntv0/playlist.m3u8
 #EXTINF:-1 tvg-id="711" tvg-name="Россия 1" tvg-logo="https://epg.one/img/711.png" group-title="Федеральные",Россия 1
-https://live.smotrim.ru/vgtrk/0/russia1-hd/1080p.m3u8
+https://live-gtrk.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8
 #EXTINF:-1 tvg-id="187" tvg-name="Россия К" tvg-logo="https://epg.one/img/187.png" group-title="Федеральные",Россия К
 https://live.smotrim.ru/vgtrk/0/kultura-hd/index.m3u8
 #EXTINF:-1 tvg-id="2308" tvg-name="Москва Доверие" tvg-logo="https://epg.one/img/2308.png" group-title="Региональные",Москва Доверие
@@ -12,11 +14,11 @@ https://stream.smotrim.ru/hls2/ext_spbtv/playlist_5.m3u8
 #EXTINF:-1 tvg-id="6791" tvg-name="Сургут 86" tvg-logo="https://epg.one/img/6791.png" group-title="Региональные",Сургут 86
 https://sitv.ru/hls/s86.m3u8
 #EXTINF:-1 tvg-id="1754" tvg-name="НТВ Сериал" tvg-logo="https://epg.one/img/1754.png" group-title="Кино и сериалы",НТВ Сериал
-https://cdn.ntv.ru/th_serial/tracks-v1a1/mono.m3u8
+https://cdn.ntv.ru/th_serial/playlist.m3u8
 #EXTINF:-1 tvg-id="2041" tvg-name="НТВ Хит" tvg-logo="https://epg.one/img/2041.png" group-title="Кино и сериалы",НТВ Хит
-https://cdn.ntv.ru/th_hit/tracks-v1a1/mono.m3u8
+https://cdn.ntv.ru/th_hit/playlist.m3u8
 #EXTINF:-1 tvg-id="9185" tvg-name="НТВ Шеф" tvg-logo="https://epg.one/img/9185.png" group-title="Кино и сериалы",НТВ Шеф
-https://cdn-dvr.ntv.ru/Shef/tracks-v1a1/mono.ts.m3u8
+https://cdn-dvr.ntv.ru/Shef/index.m3u8
 #EXTINF:-1 tvg-id="740" tvg-name="Карусель" tvg-logo="https://epg.one/img/740.png" group-title="Детские",Карусель
 https://stream.smotrim.ru/hls2/karusel/playlist_3.m3u8
 #EXTINF:-1 tvg-id="2078" tvg-name="Мир 24" tvg-logo="https://epg.one/img/2078.png" group-title="Новости",Мир 24
@@ -24,12 +26,10 @@ http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mir24_2500/playlist.m3u8
 #EXTINF:-1 tvg-id="334" tvg-name="Москва 24" tvg-logo="https://epg.one/img/334.png" group-title="Новости",Москва 24
 https://stream.smotrim.ru/hls2/moscow_24/playlist_3.m3u8
 #EXTINF:-1 tvg-id="1683" tvg-name="Россия 24" tvg-logo="https://epg.one/img/1683.png" group-title="Новости",Россия 24
-https://live.smotrim.ru/vgtrk/0/russia24-hd/1080p.m3u8
-#EXTINF:-1 tvg-id="2278" tvg-name="Шансон ТВ" tvg-logo="https://epg.one/img/2278.png" group-title="Музыкальные",Шансон ТВ
-https://hls-shansontv.cdnvideo.ru/shansontv/smil:shansontv.smil/playlist.m3u8
+https://live-gtrk.smotrim.ru/vgtrk/0/russia24-hd/index.m3u8
 #EXTINF:-1 tvg-id="1753" tvg-name="НТВ Право" tvg-logo="https://epg.one/img/1753.png" group-title="Развлекательные",НТВ Право
-https://cdn.ntv.ru/th_pravo/tracks-v1a1/mono.m3u8
+https://cdn.ntv.ru/th_pravo/playlist.m3u8
 #EXTINF:-1 tvg-id="2448" tvg-name="Союз" tvg-logo="https://epg.one/img/2448.png" group-title="Познавательные",Союз
 https://hls-tvsoyuz.cdnvideo.ru/tvsoyuz/soyuz/playlist.m3u8
 #EXTINF:-1 tvg-id="2141" tvg-name="Спас" tvg-logo="https://epg.one/img/2141.png" group-title="Познавательные",Спас
-https://tvspas.mediacdn.ru/cdn/spas/tracks-v1a1/mono.ts.m3u8
+https://tvspas.mediacdn.ru/cdn/spas/playlist.m3u8
