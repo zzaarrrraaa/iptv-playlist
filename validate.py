@@ -29,10 +29,18 @@ for file,key in [('guide.m3u','with_guide_and_logo'),('extended.m3u','confirmed'
     print(file,len(urls))
 assert sets[0]<=sets[1]
 mobile=(root/'playlist.m3u').read_text(encoding='utf8').splitlines()
-full=(root/'guide.m3u').read_text(encoding='utf8').splitlines()
+films=(root/'cinema.m3u').read_text(encoding='utf8').splitlines()
+full=(root/'extended.m3u').read_text(encoding='utf8').splitlines()
+from update import cinema_group
 expected=[full[0]]
+movie_lines=[full[0]]
 for i in range(2,len(full),2):
-    if full[i].startswith('https://'):
+    url=full[i]
+    film=cinema_group(by_url[url])
+    if film: movie_lines.extend(full[i-1:i+1])
+    if url.startswith('https://') and (film or url in sets[0]):
         expected.extend(full[i-1:i+1])
+assert films==movie_lines and len(films)>1
 assert mobile==expected and len(mobile)>1
+print('cinema.m3u',len(films)//2)
 print('playlist.m3u',len(mobile)//2)

@@ -43,6 +43,7 @@ def check(u,depth=0):
     init=re.search('#EXT-X-MAP:URI="([^"]+)',m)
     header=get(urljoin(u,init[1])) if init else b''
     heights=[]
+    has_sound=False
     for part in parts[-2:]:
         data=get(part,24000000)
         # Parse untrusted segments in a separate process, with no network access.
@@ -57,10 +58,11 @@ def check(u,depth=0):
         audio=next(z for z in streams if z.get('codec_type')=='audio')
         language=audio.get('tags',{}).get('language','und').lower()
         if language not in ('rus','ru','und',''): raise ValueError('другая аудиодорожка')
-        if not audible(header+data): raise ValueError('тишина или ошибка декодирования')
+        if audible(header+data): has_sound=True
         heights.append(height)
         if len(heights)==1: first=data[:16384]
         elif data[:16384]==first: raise ValueError('одинаковые сегменты')
+    if not has_sound: raise ValueError('тишина или ошибка декодирования')
     return min(heights),u,parts[-1]
 def probe(x):
     try:
@@ -192,6 +194,7 @@ MuzSoyuz 2413 МузСоюз
 StranaFM 5369 Страна FM
 NVKSakha 7699 НВК Саха
 Maidan - Майдан
+SmotrimChestnyyDetektiv - Смотрим Честный детектив
 Smotrim100Detskoe - Смотрим 100% Детское
 Smotrim100Fakty - Смотрим 100% Факты
 Smotrim100Gorkogo - Смотрим 100% Горького
@@ -230,7 +233,13 @@ def logos(ids):
     with cf.ThreadPoolExecutor(8) as ex: return dict(ex.map(logo,d.items()))
 def guide():
     import io
-    src=io.BytesIO(get(EPG,95000000))
+    for attempt in range(3):
+        try:
+            src=io.BytesIO(get(EPG,95000000))
+            break
+        except OSError:
+            if attempt==2: raise
+            time.sleep(3)
     now=datetime.now(timezone.utc)
     active=set()
     ids={v for v,n in names.values()}
@@ -265,6 +274,15 @@ def confirm(rows):
     with cf.ThreadPoolExecutor(10) as ex: list(ex.map(repeat,by.values()))
     return rows
 groups='Федеральные|Региональные|Кино и сериалы|Спорт|Мультфильмы|Детские|Новости|Музыкальные|Развлекательные|Познавательные|Документальные|Путешествия|Международные|Радио|4K UHD'.split('|')
+def cinema_group(x):
+    k=x['channel'].split('.')[0]
+    if k in ('Smotrim100Gorkogo','Smotrim100Klassika'): return 'Кино • Классика'
+    if k=='Smotrim100Lyubov': return 'Кино • Мелодрамы'
+    if k in ('5minuttishiny','Balabol','Shef','Pes','Nevskiy','Perviyotdel','SmotrimChestnyyDetektiv'): return 'Детективы и криминал'
+    if k in ('Smotrim100Prazdnik','Smotrim100Detskoe'): return 'Семейный эфир'
+    if k in ('NTVSeries','NTVHit','Skorayapomoshch','Smotrim100Serial','Smotrim100Muzhskoe') or set(x['cats']) & {'movies','series'}: return 'Кино и сериалы'
+    return ''
+
 def group(x):
     k=x['channel'].split('.')[0]
     if x['height']>=2160: return 14
@@ -303,7 +321,7 @@ def render(rows,icons,active):
         n=n.replace('"','’').strip()
         pic=icons.get(i,'')
         has=v in active
-        x.update(epg=v if has else None,logo=pic,display=n,group=groups[group(x)])
+        x.update(epg=v if has else None,logo=pic,display=n,group=cinema_group(x) or groups[group(x)])
         address=x['url']
         label=(x['country'],re.sub(r'\W+','',n.casefold()))
         if (v if has else i) in seen_ids or address in addresses or label in titles:
@@ -314,15 +332,17 @@ def render(rows,icons,active):
         titles.add(label)
         x['published_url']=address
         line=f'#EXTINF:-1 tvg-language="Russian" tvg-id="{v if has else i}" tvg-name="{n}" tvg-logo="{pic}" group-title="{x["group"]}",{n}\n{address}\n'
-        entries.append((not x['rus'],group(x),n,line,bool(has and pic)))
+        entries.append((not bool(cinema_group(x)),x['group'],n,line,bool(has and pic)))
     entries.sort()
     header=f'#EXTM3U url-tvg="{EPG}" x-tvg-url="{EPG}"\n'
     strict=[e for e in entries if e[-1]]
-    secure=[e for e in strict if e[3].splitlines()[-1].startswith('https://')]
+    films=[e for e in entries if not e[0]]
+    secure=[e for e in entries if (not e[0] or e[-1]) and e[3].splitlines()[-1].startswith('https://')]
+    if len(films)<3: raise RuntimeError('Слишком мало тематических каналов')
     if len(secure)<5: raise RuntimeError('Слишком мало каналов с EPG, предыдущая версия сохранена')
     stamp=datetime.now(timezone.utc).isoformat()
     changes=[stamp]
-    for file,items in [('guide.m3u',strict),('playlist.m3u',secure),('extended.m3u',entries)]:
+    for file,items in [('cinema.m3u',films),('guide.m3u',strict),('playlist.m3u',secure),('extended.m3u',entries)]:
         path=Path(file)
         old=path.read_text() if path.exists() else ''
         new=header+''.join(e[3] for e in items)
@@ -345,7 +365,12 @@ def batch(index,total):
     limits=collections.defaultdict(lambda:threading.Semaphore(2))
     def one(x):
         with limits[urlsplit(x['url']).hostname]:
-            return probe(x)
+            probe(x)
+            if cinema_group(x) and 'play' not in x:
+                time.sleep(3)
+                x.pop('error',None)
+                probe(x)
+            return x
     with cf.ThreadPoolExecutor(16) as ex:
         rows=list(ex.map(one,pool))
     icons=logos({x['channel'] for x in rows if 'play' in x})
