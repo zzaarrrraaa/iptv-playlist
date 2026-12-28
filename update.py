@@ -44,7 +44,8 @@ def check(u,depth=0):
     header=get(urljoin(u,init[1])) if init else b''
     heights=[]
     has_sound=False
-    for part in parts[-2:]:
+    # Prefer completed segments one step behind the live edge.
+    for part in (parts[-3:-1] if len(parts)>=3 else parts[-2:]):
         data=get(part,24000000)
         # Parse untrusted segments in a separate process, with no network access.
         p=subprocess.run(['ffprobe','-v','error','-protocol_whitelist','pipe','-threads','1',
@@ -70,7 +71,7 @@ def probe(x):
         if not h and x['channel'] not in ['RadioRossii.ru','VestiFM.ru','Mayak.ru']: raise ValueError('нет видео')
         x.update(height=h,play=u,last=last,audible=True)
     except Exception as e: x['error']=str(e)
-    print(x['channel'],x.get('height','skip'),flush=True)
+    print(x['channel'],x.get('height',str(x.get('error','skip')).split('https:')[0][:70]),flush=True)
     return x
 EXTRA='tvspas.mediacdn.ru rt-doc.rttv.com rt-rtd.rttv.com rt-glb.rttv.com chanson-video.hostingradio.ru hls-shansontv.cdnvideo.ru hls.shansontv.cdnvideo.ru hls-tvsoyuz.cdnvideo.ru live-maidantv.cdnvideo.ru live-saha.cdnvideo.ru live-stranafm.cdnvideo.ru live.stranafm.cdnvideo.ru qazsporttv-stream.qazcdn.com'.split()
 EXTRA.extend('''edge-tv-ll.facecast.io live-vgtrksmotrim.cdnvideo.ru cdn-evacoder-tv.facecast.io
@@ -86,6 +87,25 @@ simf.1tvcrimea.ru tv.mediacdn.ru svoetv.mediacdn.ru live-tdk42kz.cdnvideo.ru
 krasnodar.mediacdn.ru live-tvkrasnodar.cdnvideo.ru live.tkr.cdnvideo.ru
 live-tolknews.cdnvideo.ru rusbrics.mediacdn.ru tvc-hls.cdnvideo.ru air.tvk6.ru
 wl.tvrain.tv live-ugratv.cdnvideo.ru yaroslavl.mediacdn.ru tvzvezda.bonus-tv.ru'''.split())
+# Official broadcaster CDNs identified by feed and host.
+dedicated={
+    'Kino24.ru':'sirius.greenhosting.ru', 'KlukvaTV.ru':'klukva.mediacdn.ru',
+    'TvoyeTVYumor.ru':'tvoetv.space', 'Nano.ru':'s1.tv-nano.com',
+    'Ministerstvoidey.ru':'live-minidey.cdnvideo.ru',
+    'Channel8Novosibirsk.ru':'live-8knsk.cdnvideo.ru',
+    'CurrentTimeTV.cz':'rfe-ingest.akamaized.net',
+    'Belgorod24.ru':'belnovosti.cdn.easyhoster.ru',
+    'Eurasia.ru':'infochh.trkeurasia.ru', 'FREEDOM.ua':'freedom.cdn-01.cosmonova.net.ua',
+    'LifeTV.ee':'lifetv.bitflip.ee', 'OSN.ru':'osnmedia.servicecdn.ru',
+    'OTVPrim.ru':'jz2lo90hnpy.a.trbcdn.net', 'NTS.ru':'peqk71plnjy.a.trbcdn.net',
+    'VmesteRF.ru':'qcpdqumitwf.a.trbcdn.net', 'TBNBaltia.ee':'dc.tbnbaltia.eu',
+    'RUTVKids.ru':'rutvkids.ru','Vetta24.ru':'serv24.vintera.tv',
+    'SochiLive.ru':'serv30.vintera.tv','Sochi24.ru':'serv30.vintera.tv',
+    'Aris24.ru':'serv25.vintera.tv','Channel16.ru':'serv25.vintera.tv',
+    'SONGTVRussia.ru':'songtv.hls.iptvdc.com','Channel4.ru':'tele2dvrnat01-02.cdnvideo.ru',
+    'KongressTV.ru':'stitch.teletarget.ru','KulinarTV.ru':'api.alpaca.t62a.com',
+    'TeleDom.ru':'iam-profi.ru',
+}
 # Public FAST delivery networks, local television and government broadcast hosts.
 networks=set('amagi.tv wurl.tv wurl.com cablecast.tv telvue.com frequency.stream stingray.com streamhoster.com live-tv.cloud tustreaming.cl dps.live mdstrm.com hostlagarto.com goliveafrica.media wns.live wowza.com bozztv.com streamlock.net'.split())
 networks.update('3catdirectes.cat iptv-playoutcenter.de infomaniak.com mncdn.com msvdn.net ercdn.net getstreamhosting.com essastream.com ejeserver.com emisoras.tv jmvstream.com kwikmotion.com castr.net opencaster.com persiana.live gestec-video.com streamhispanatv.net 5centscdn.com itworkscdn.net artidijitalmedya.com'.split())
@@ -109,11 +129,27 @@ def candidates(load):
         if not (u.startswith('https://') or u.startswith('http://')) or '?' in u or not u.endswith('.m3u8'): continue
         if re.search(r'/vgtrk/(?!0/).*/russia|antenna-tv|thatsoretro|toonamiaftermath|botflix|denvs|30a-tv|patefona|tvpro-online|a21network|rutvkids|moymir|ntv-spb|plus\d|dubl\d|/ntv[1-9]|/vgtrk/[1-9]',u):continue
         own=w and '.' in w and (h==w or h.endswith('.'+w))
-        if not (own or public_cdn(c,h,u,base) or base in networks or h in EXTRA or h in 'live-gtrk.smotrim.ru stream.smotrim.ru live.smotrim.ru cdn.ntv.ru hls.mirtv.cdnvideo.ru bridgemedia-hls.cdnvideo.ru'.split()):continue
+        if not (dedicated.get(i)==h or own or public_cdn(c,h,u,base) or base in networks or h in EXTRA or h in 'live-gtrk.smotrim.ru stream.smotrim.ru live.smotrim.ru cdn.ntv.ru hls.mirtv.cdnvideo.ru bridgemedia-hls.cdnvideo.ru'.split()):continue
         pool[u]=dict(channel=i,url=u,name=c['name'],alt=c['alt_names'],cats=c['categories'],site=c['website'],rus=True,feed=s['feed'],country=c['country'],quality=s.get('quality') or '',source='site' if own else base)
     return list(pool.values())
 EPG='https://epg.one/edem.xml.gz'
-mapping="""360 2265 360°
+mapping="""Kino24 - Кино 24
+KlukvaTV - Клюква ТВ
+TvoyeTVYumor - Твоё ТВ Юмор
+Nano - Нано ТВ
+Ministerstvoidey - Министерство идей
+Channel8Novosibirsk - 8 канал Новосибирск
+Belgorod24 - Белгород 24
+VmesteRF - Вместе РФ
+OTVPrim - ОТВ Приморье
+RUTVKids - RU.TV Детский
+Sochi24 - Сочи 24
+Vetta24 - Ветта 24
+Channel4 - Четвёртый канал
+KongressTV - Конгресс ТВ
+KulinarTV - Кулинар ТВ
+TeleDom - ТелеДом
+360 2265 360°
 360News 4458 360 Новости
 RBKTV 743 РБК
 AISTTV 5816 Аист
@@ -276,6 +312,7 @@ def confirm(rows):
 groups='Федеральные|Региональные|Кино и сериалы|Спорт|Мультфильмы|Детские|Новости|Музыкальные|Развлекательные|Познавательные|Документальные|Путешествия|Международные|Радио|4K UHD'.split('|')
 def cinema_group(x):
     k=x['channel'].split('.')[0]
+    if k=='TvoyeTVYumor': return 'Юмор'
     if k in ('Smotrim100Gorkogo','Smotrim100Klassika'): return 'Кино • Классика'
     if k=='Smotrim100Lyubov': return 'Кино • Мелодрамы'
     if k in ('5minuttishiny','Balabol','Shef','Pes','Nevskiy','Perviyotdel','SmotrimChestnyyDetektiv'): return 'Детективы и криминал'
@@ -286,6 +323,9 @@ def cinema_group(x):
 def group(x):
     k=x['channel'].split('.')[0]
     if x['height']>=2160: return 14
+    if k in ('KlukvaTV','KulinarTV'): return 8
+    if k in ('CurrentTimeTV','FREEDOM','OSN'): return 6
+    if k in ('RUTVKids',): return 5
     if k in ('TVCentr','360'): return 0
     if k in ('RBKTV','Izvestia','360News','CGTNRussian','EuronewsRussian','TVRain'): return 6
     if k in ('Solnce','RadostMoya'): return 5
@@ -337,25 +377,24 @@ def render(rows,icons,active):
     header=f'#EXTM3U url-tvg="{EPG}" x-tvg-url="{EPG}"\n'
     strict=[e for e in entries if e[-1]]
     films=[e for e in entries if not e[0]]
-    secure=[e for e in entries if (not e[0] or e[-1]) and e[3].splitlines()[-1].startswith('https://')]
-    if len(films)<3: raise RuntimeError('Слишком мало тематических каналов')
-    if len(secure)<5: raise RuntimeError('Слишком мало каналов с EPG, предыдущая версия сохранена')
+    if len(films)<3 or len(entries)<40:
+        raise RuntimeError('Массовый сбой проверки, сохранена предыдущая версия')
     stamp=datetime.now(timezone.utc).isoformat()
     changes=[stamp]
-    for file,items in [('cinema.m3u',films),('guide.m3u',strict),('playlist.m3u',secure),('extended.m3u',entries)]:
-        path=Path(file)
-        old=path.read_text() if path.exists() else ''
-        new=header+''.join(e[3] for e in items)
-        def channels(s): return dict(re.findall('tvg-name="([^"]+)"[^\\n]*\\n([^\\n]+)',s))
-        a,b=channels(old),channels(new)
-        changes.append(f'{file} ({len(items)})')
-        changes.extend(mark+n for mark,ns in [('+ ',b.keys()-a.keys()),('- ',a.keys()-b.keys()),('~ ',{n for n in a.keys()&b.keys() if a[n]!=b[n]})] for n in sorted(ns))
-        if old and old!=new: shutil.copyfile(path,file+'.bak')
-        tmp=Path(file+'.tmp')
-        tmp.write_text(new,encoding='utf8')
-        tmp.replace(path)
+    file,items='playlist.m3u',entries
+    path=Path(file)
+    old=path.read_text() if path.exists() else ''
+    new=header+''.join(e[3] for e in items)
+    def channels(s): return dict(re.findall('tvg-name="([^"]+)"[^\\n]*\\n([^\\n]+)',s))
+    a,b=channels(old),channels(new)
+    changes.append(f'{file} ({len(items)})')
+    changes.extend(mark+n for mark,ns in [('+ ',b.keys()-a.keys()),('- ',a.keys()-b.keys()),('~ ',{n for n in a.keys()&b.keys() if a[n]!=b[n]})] for n in sorted(ns))
+    if old and old!=new: shutil.copyfile(path,file+'.bak')
+    tmp=Path(file+'.tmp')
+    tmp.write_text(new,encoding='utf8')
+    tmp.replace(path)
     with open('changes.log','a',encoding='utf8') as f: print(*changes,sep='\n',file=f)
-    stats=dict(utc=stamp,urls=len(rows),channels=len({x['channel'] for x in rows}),first_pass=len({x['channel'] for x in rows if 'play' in x}),confirmed=len(entries),with_guide_and_logo=len(strict))
+    stats=dict(utc=stamp,urls=len(rows),channels=len({x['channel'] for x in rows}),first_pass=len({x['channel'] for x in rows if 'play' in x}),confirmed=len(entries),thematic=len(films),with_guide_and_logo=len(strict))
     print(stats)
     Path('report.json').write_text(json.dumps(dict(stats=stats,tests=rows),ensure_ascii=False,indent=2),encoding='utf8')
 
@@ -386,7 +425,12 @@ def publish(total):
         part,images=json.loads(Path(f'part-{i}.json').read_text())
         rows.extend(part)
         icons.update(images)
-    render(rows,icons,guide())
+    try:
+        active=guide()
+    except (OSError,ValueError,ET.ParseError) as err:
+        print('XMLTV недоступна',type(err).__name__)
+        active=set()
+    render(rows,icons,active)
 
 if __name__=='__main__':
     if len(sys.argv)==1:

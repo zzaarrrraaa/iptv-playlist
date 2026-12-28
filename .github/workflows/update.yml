@@ -45,7 +45,8 @@ jobs:
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add cinema.m3u playlist.m3u extended.m3u guide.m3u changes.log
+          git add playlist.m3u changes.log
+          git rm --ignore-unmatch cinema.m3u extended.m3u guide.m3u cinema.m3u.bak extended.m3u.bak guide.m3u.bak
           for f in *.bak; do if test -f "$f"; then git add "$f"; fi; done
           git commit -m "Обновление IPTV $(date -u +%F)"
           git push
