@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import urljoin,urlsplit
 from datetime import datetime,timezone
 os.chdir(Path(__file__).resolve().parent)
-import io,ssl,urllib.request,av,hashlib,threading,collections,random,sys,time
+import io,ssl,urllib.request,subprocess,hashlib,threading,collections,random,sys,time
 context=ssl.create_default_context()
 def get(url,limit=16000000):
     if urlsplit(url).scheme not in ('http','https'): raise ValueError('unsupported protocol')
@@ -39,11 +39,16 @@ def check(u,depth=0):
     heights=[]
     for part in parts[-2:]:
         data=get(part) if header else sample(part,524288)
-        with av.open(io.BytesIO(header+data),options={'protocol_whitelist':'pipe','probesize':'500000','analyzeduration':'1200000'}) as media:
-            if not media.streams.audio or not media.streams.video: raise ValueError('нет аудио или видео')
-            height=media.streams.video[0].height
-            if not height: raise ValueError('нет размера кадра')
-            heights.append(height)
+        # Parse untrusted segments in a separate process, with no network access.
+        p=subprocess.run(['ffprobe','-v','error','-protocol_whitelist','pipe','-threads','1',
+                          '-probesize','500000','-analyzeduration','1200000',
+                          '-show_entries','stream=codec_type,height','-of','json','pipe:0'],
+                         input=header+data,capture_output=True,timeout=10)
+        streams=json.loads(p.stdout).get('streams',[])
+        if not any(z.get('codec_type')=='audio' for z in streams): raise ValueError('нет аудио')
+        height=max((z.get('height',0) for z in streams),default=0)
+        if not height: raise ValueError('нет видео')
+        heights.append(height)
         if len(heights)==1: first=data[:16384]
         elif data[:16384]==first: raise ValueError('одинаковые сегменты')
     return min(heights),u
