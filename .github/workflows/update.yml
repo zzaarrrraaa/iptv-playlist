@@ -1,19 +1,46 @@
 name: IPTV
 on:
+  push:
+    branches: [main]
+    paths: ['update.py', '.github/workflows/update.yml']
   schedule:
     - cron: '17 3 * * *'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency: daily-iptv
 jobs:
-  refresh:
+  scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
+    timeout-minutes: 40
+    strategy:
+      matrix:
+        part: [0,1,2,3,4,5]
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y ffmpeg curl
-      - run: python3 update.py
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install av==16.1.0
+      - run: python3 update.py scan ${{ matrix.part }} 6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: results-${{ matrix.part }}
+          path: part-*.json
+          retention-days: 1
+  publish:
+    needs: scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: results-*
+          merge-multiple: true
+      - run: python3 -m pip install av==16.1.0
+      - run: python3 update.py publish 6
       - run: python3 validate.py
       - run: |
           git config user.name "github-actions[bot]"
@@ -22,4 +49,3 @@ jobs:
           for f in *.bak; do if test -f "$f"; then git add "$f"; fi; done
           git commit -m "Обновление IPTV $(date -u +%F)"
           git push
-          echo "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_REF_NAME/playlist.m3u" >> "$GITHUB_STEP_SUMMARY"
