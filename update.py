@@ -27,7 +27,32 @@ def audible(data):
     return sum(sum(y*y for y in pcm[k:k+400])>400*104**2
                for k in range(0,len(pcm)-399,400))>=5
 
-def check(u,depth=0):
+speech_lock=threading.Lock()
+model=None
+def russian_speech(samples):
+    global model
+    with speech_lock:
+        if model is False: return False
+        import numpy as np
+        if model is None:
+            try:
+                from faster_whisper import WhisperModel
+                model=WhisperModel('base',device='cpu',compute_type='int8',cpu_threads=2)
+            except Exception as exc:
+                model=False
+                print('Language detection unavailable',type(exc).__name__)
+                return False
+        pcm=b''
+        for sample in samples:
+            pcm+=subprocess.run(['ffmpeg','-nostdin','-v','error','-protocol_whitelist','pipe','-threads','1',
+                 '-i','pipe:0','-map','0:a:0','-t','14','-ac','1','-ar','16000','-f','s16le','pipe:1'],
+                 input=sample,capture_output=True,timeout=18).stdout
+        if len(pcm)<96000: return False
+        _,info=model.transcribe(np.frombuffer(pcm,dtype='<i2').astype('float32')/32768.0)
+        print('Language',info.language,round(info.language_probability,3))
+        return info.language=='ru' and info.language_probability>=0.80
+
+def check(u,depth=0,mode='single'):
     if depth>1: raise ValueError('вложенный или циклический мастер')
     m=get(u,1500000).decode('utf-8-sig').strip()
     if not m.startswith('#EXTM3U') or re.search('#EXT-X-(KEY|SESSION-KEY|ENDLIST)',m): raise ValueError('не открытый live HLS')
@@ -35,7 +60,7 @@ def check(u,depth=0):
     if variants:
         errors=[]
         for a,b in sorted(variants,key=lambda v:int(re.search(r'RESOLUTION=\d+x(\d+)',v[0])[1]) if 'RESOLUTION=' in v[0] else 0,reverse=True)[:3]:
-            try: return check(urljoin(u,b.strip()),depth+1)
+            try: return check(urljoin(u,b.strip()),depth+1,mode)
             except Exception as e: errors.append(str(e))
         raise ValueError(' / '.join(errors))
     parts=[urljoin(u,x.strip()) for x in m.splitlines() if x.strip() and not x.startswith('#')]
@@ -44,6 +69,8 @@ def check(u,depth=0):
     header=get(urljoin(u,init[1])) if init else b''
     heights=[]
     has_sound=False
+    samples=[]
+    disputed=False
     # Prefer completed segments one step behind the live edge.
     for part in (parts[-3:-1] if len(parts)>=3 else parts[-2:]):
         data=get(part,24000000)
@@ -58,16 +85,21 @@ def check(u,depth=0):
         if not height: raise ValueError('нет видео')
         audio=next(z for z in streams if z.get('codec_type')=='audio')
         language=audio.get('tags',{}).get('language','und').lower()
-        if language not in ('rus','ru','und',''): raise ValueError('другая аудиодорожка')
+        if mode=='multi' and language not in ('ru','rus'): raise ValueError('нет подтверждённой русской дорожки')
+        if language not in ('rus','ru','und',''):
+            if mode!='ntv': raise ValueError('другая аудиодорожка')
+            disputed=True
+        if mode=='ntv': samples.append(header+data)
         if audible(header+data): has_sound=True
         heights.append(height)
         if len(heights)==1: first=data[:16384]
         elif data[:16384]==first: raise ValueError('одинаковые сегменты')
     if not has_sound: raise ValueError('тишина или ошибка декодирования')
+    if disputed and not russian_speech(samples): raise ValueError('русская речь не подтверждена')
     return min(heights),u,parts[-1]
 def probe(x):
     try:
-        h,u,last=check(x['url'])
+        h,u,last=check(x['url'],mode=x['mode'])
         if not h and x['channel'] not in ['RadioRossii.ru','VestiFM.ru','Mayak.ru']: raise ValueError('нет видео')
         x.update(height=h,play=u,last=last,audible=True)
     except Exception as e: x['error']=str(e)
@@ -114,9 +146,11 @@ def public_cdn(c,h,u,base):
     if re.search(r'/(?:nlpo|fast|FAST|pluto|samsungtvplus)/|amagi|rakuten|samsung|plex-|wurl|sofast|tubi|distrotv|fastchannel|redbull|zdf-hls|ard-hls|aljazeera|france24|dwstream|nhkworld|bloomberg|euronews',u,re.I): return True
     key=lambda v: re.sub('[^a-z0-9]','',v.lower())
     return any(len(key(k))>=4 and key(k) in key(u.split('://')[1]) for k in [c['name'],c['id'].split('.')[0]])
+# Supplementary broadcaster links from Free-TV/IPTV, playlist.m3u8
+extra_ru={'Spas.ru': ('Спас', 'https://spas.mediacdn.ru/cdn/spas/playlist.m3u8', 'https://i.imgur.com/A6Cqsom.jpeg'), 'RTDocumentary.ru': ('RT Д Русский', 'https://hls.rt.com/hls/rtdru.m3u8', 'https://i.imgur.com/v5fpEBo.png'), 'CGTNRussian.cn': ('CGTN Pусский', 'https://news.cgtn.com/resource/live/russian/cgtn-r.m3u8', 'https://i.imgur.com/fMsJYzl.png'), 'Arkhyz24.ru': ('Архыз 24', 'https://live.mediacdn.ru/sr1/arhis24/playlist_hdhigh.m3u8', 'https://i.imgur.com/mve0sSS.png'), 'Lugansk24.ua': ('Луганск 24', 'https://tv.gtrklnr.ru/hls/Lugansk24.m3u8', 'https://i.imgur.com/YnLFQnt.png'), 'Saratov24.ru': ('Саратов 24', 'https://saratov24.tv/online/playlist.php', 'https://i.imgur.com/Y5G3ET6.png'), 'Tolyatti24.ru': ('Тольятти 24', 'https://tvtogliatti24.ru/hls/live1080/index.m3u8', 'https://i.imgur.com/5jVKopE.png'), 'Yakutiya24.ru': ('Якутия 24', 'https://live-saha.cdnvideo.ru/saha2/yak24rtmp_live.smil/playlist.m3u8', 'https://i.imgur.com/2BAQklm.png'), 'NebesaTV7.ru': ('Небеса ТВ7', 'https://vod.tv7.fi/tv7-ru/tv7-ru.smil/playlist.m3u8', 'https://www.nebesatv7.com/wp-content/themes/tv7-theme/assets/img/logo_nebesa_short.png'), 'Sever.ru': ('Север', 'https://live.mediacdn.ru/sr1/sever/playlist.m3u8', 'https://i.imgur.com/sTOQLYl.png'), 'SmotrimMelodramy.ru': ('Смотрим: Мелодрамы', 'https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-02.smil/playlist.m3u8', 'https://cdn-st1.smotrim.ru/vh/pictures/r/456/967/6.png'), 'SmotrimTainy.ru': ('Смотрим: Тайны', 'https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-07.smil/playlist.m3u8', 'https://cdn-st3.smotrim.ru/vh/pictures/r/456/396/2.png'), 'U.ru': ('Ю', 'https://strm.yandex.ru/kal/utv/utv0.m3u8', 'https://upload.wikimedia.org/wikipedia/ru/a/ac/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_%D1%82%D0%B5%D0%BB%D0%B5%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D0%B0_%C2%AB%D0%AE%C2%BB_%28%D1%81_3_%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F_2018_%D0%B3%D0%BE%D0%B4%D0%B0%29.png')}
 def candidates(load):
     channels={c['id']:c for c in load('channels') if not c['closed'] and not c['is_nsfw']}
-    langs={(f['channel'],f['id']) for f in load('feeds') if f['languages']==['rus']}
+    langs={(f['channel'],f['id']):f['languages'] for f in load('feeds') if 'rus' in f['languages']}
     pool={}
     for s in load('streams'):
         i=s['channel']
@@ -130,7 +164,10 @@ def candidates(load):
         if re.search(r'/vgtrk/(?!0/).*/russia|antenna-tv|thatsoretro|toonamiaftermath|botflix|denvs|30a-tv|patefona|tvpro-online|a21network|rutvkids|moymir|ntv-spb|plus\d|dubl\d|/ntv[1-9]|/vgtrk/[1-9]',u):continue
         own=w and '.' in w and (h==w or h.endswith('.'+w))
         if not (dedicated.get(i)==h or own or public_cdn(c,h,u,base) or base in networks or h in EXTRA or h in 'live-gtrk.smotrim.ru stream.smotrim.ru live.smotrim.ru cdn.ntv.ru hls.mirtv.cdnvideo.ru bridgemedia-hls.cdnvideo.ru'.split()):continue
-        pool[u]=dict(channel=i,url=u,name=c['name'],alt=c['alt_names'],cats=c['categories'],site=c['website'],rus=True,feed=s['feed'],country=c['country'],quality=s.get('quality') or '',source='site' if own else base)
+        mode='multi' if len(langs[i,s['feed']])>1 else ('ntv' if h=='cdn-dvr.ntv.ru' else 'single')
+        pool[u]=dict(channel=i,url=u,mode=mode,name=c['name'],alt=c['alt_names'],cats=c['categories'],site=c['website'],rus=True,feed=s['feed'],country=c['country'],quality=s.get('quality') or '',source='site' if own else base)
+    for i,(name,url,_) in extra_ru.items():
+        pool.setdefault(url,dict(channel=i,url=url,mode='single',name=name,rus=True,cats=[],country=i.split('.')[-1].upper(),source='Free-TV/IPTV'))
     return list(pool.values())
 EPG='https://epg.one/edem.xml.gz'
 mapping="""Kino24 - Кино 24
@@ -264,6 +301,8 @@ def logos(ids):
     d={i:[] for i in ids}
     for l in load('logos'):
         if l['channel'] in d and l['in_use']: d[l['channel']].append(l['url'])
+    for i,(_,_,image) in extra_ru.items():
+        if i in d:d[i].append(image)
     for i,(v,n) in names.items():
         if v!='-' and i in d: d[i].insert(0,f'https://epg.one/img/{v}.png')
     with cf.ThreadPoolExecutor(8) as ex: return dict(ex.map(logo,d.items()))
@@ -301,7 +340,7 @@ def confirm(rows):
     def repeat(options):
         for x in sorted(options,key=lambda y:(y['height'],y['play'].startswith('https:')),reverse=True):
             try:
-                h,_,last=check(x['play'])
+                h,_,last=check(x['play'],mode=x['mode'])
                 if h==x['height'] and last!=x['last']:
                     x['confirmed']=True
                     return
@@ -314,7 +353,8 @@ def cinema_group(x):
     k=x['channel'].split('.')[0]
     if k=='TvoyeTVYumor': return 'Юмор'
     if k in ('Smotrim100Gorkogo','Smotrim100Klassika'): return 'Кино • Классика'
-    if k=='Smotrim100Lyubov': return 'Кино • Мелодрамы'
+    if k=='SmotrimTainy': return 'Тайны и расследования'
+    if k in ('SmotrimMelodramy','Smotrim100Lyubov'): return 'Кино • Мелодрамы'
     if k in ('5minuttishiny','Balabol','Shef','Pes','Nevskiy','Perviyotdel','SmotrimChestnyyDetektiv'): return 'Детективы и криминал'
     if k in ('Smotrim100Prazdnik','Smotrim100Detskoe'): return 'Семейный эфир'
     if k in ('NTVSeries','NTVHit','Skorayapomoshch','Smotrim100Serial','Smotrim100Muzhskoe') or set(x['cats']) & {'movies','series'}: return 'Кино и сериалы'
@@ -399,7 +439,9 @@ def render(rows,icons,active):
     Path('report.json').write_text(json.dumps(dict(stats=stats,tests=rows),ensure_ascii=False,indent=2),encoding='utf8')
 
 def batch(index,total):
-    pool=[x for x in candidates(load) if int(hashlib.sha256(x['channel'].encode()).hexdigest(),16)%total==index]
+    streams=candidates(load)
+    ntv={x['channel'] for x in streams if x['mode']=='ntv'}
+    pool=[x for x in streams if (0 if x['channel'] in ntv else int(hashlib.sha256(x['channel'].encode()).hexdigest(),16)%total)==index]
     random.shuffle(pool)
     limits=collections.defaultdict(lambda:threading.Semaphore(2))
     def one(x):
