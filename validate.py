@@ -15,6 +15,7 @@ for file,key in [('guide.m3u','with_guide_and_logo'),('extended.m3u','confirmed'
     for meta,url in zip(lines[1::2],lines[2::2]):
         x=by_url[url]
         attrs=dict(re.findall('([a-z-]+)="([^"]*)"',meta))
+        assert x['rus'] and x['audible'] and attrs['tvg-language']=='Russian'
         assert x['confirmed'] and urlsplit(url).scheme in ('http','https')
         assert attrs['tvg-name']==x['display']==meta.split('",',1)[1]
         assert attrs['group-title']==x['group']
@@ -28,7 +29,7 @@ for file,key in [('guide.m3u','with_guide_and_logo'),('extended.m3u','confirmed'
     print(file,len(urls))
 assert sets[0]<=sets[1]
 mobile=(root/'playlist.m3u').read_text(encoding='utf8').splitlines()
-full=(root/'extended.m3u').read_text(encoding='utf8').splitlines()
+full=(root/'guide.m3u').read_text(encoding='utf8').splitlines()
 expected=[full[0]]
 for i in range(2,len(full),2):
     if full[i].startswith('https://'):
