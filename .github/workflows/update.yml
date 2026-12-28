@@ -1,0 +1,25 @@
+name: IPTV
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: daily-iptv
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg curl
+      - run: python3 update.py
+      - run: python3 validate.py
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add playlist.m3u extended.m3u guide.m3u changes.log
+          for f in *.bak; do if test -f "$f"; then git add "$f"; fi; done
+          git commit -m "Обновление IPTV $(date -u +%F)"
+          git push
+          echo "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/$GITHUB_REF_NAME/playlist.m3u" >> "$GITHUB_STEP_SUMMARY"
