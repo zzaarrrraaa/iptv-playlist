@@ -443,6 +443,12 @@ additional_hosts={
     'AbazaTV.ru':'public.apsny.camera','MMATVcom.ru':'streams2.sofast.tv',
     'TvoeTV.ru':'tvoetv.space','TVManaRusskiy.pt':'w1.manasat.com',
 }
+# City Eden's named Catcast tenant and the separately hosted family feed.
+def city_eden(i,c,u):
+    return (i.startswith('CityEden') and c.get('website')=='https://www.cityeden.info/'
+            and (re.fullmatch(r'https://cityeden\.catcast\.tv/content/[0-9]+/index\.m3u8',u)
+                 or (i=='CityEdenKinoSemya.ru' and u=='https://v2.catcast.tv/content/38128/index.m3u8')))
+
 def candidates(load):
     channels={c['id']:c for c in load('channels') if not c['closed'] and not c['is_nsfw']}
     langs={(f['channel'],f['id']):f['languages'] for f in load('feeds') if 'rus' in f['languages']}
@@ -458,9 +464,9 @@ def candidates(load):
         if not (u.startswith('https://') or u.startswith('http://')) or '?' in u or not u.endswith('.m3u8'): continue
         if re.search(r'/vgtrk/(?!0/).*/russia|antenna-tv|thatsoretro|toonamiaftermath|botflix|denvs|30a-tv|patefona|tvpro-online|a21network|rutvkids|moymir|ntv-spb|plus\d|dubl\d|/ntv[1-9]|/vgtrk/[1-9]',u):continue
         own=w and '.' in w and (h==w or h.endswith('.'+w))
-        if not (additional_hosts.get(i)==h or dedicated.get(i)==h or own or public_cdn(c,h,u,base) or base in networks or h in EXTRA or h in 'live-gtrk.smotrim.ru stream.smotrim.ru live.smotrim.ru cdn.ntv.ru hls.mirtv.cdnvideo.ru bridgemedia-hls.cdnvideo.ru'.split()):continue
+        if not (city_eden(i,c,u) or additional_hosts.get(i)==h or dedicated.get(i)==h or own or public_cdn(c,h,u,base) or base in networks or h in EXTRA or h in 'live-gtrk.smotrim.ru stream.smotrim.ru live.smotrim.ru cdn.ntv.ru hls.mirtv.cdnvideo.ru bridgemedia-hls.cdnvideo.ru'.split()):continue
         mode='multi' if len(langs[i,s['feed']])>1 else ('ntv' if h=='cdn-dvr.ntv.ru' else 'single')
-        if additional_hosts.get(i)==h: mode='speech'
+        if city_eden(i,c,u) or additional_hosts.get(i)==h: mode='speech'
         pool[u]=dict(channel=i,url=u,mode=mode,name=c['name'],alt=c['alt_names'],cats=c['categories'],site=c['website'],rus=True,feed=s['feed'],country=c['country'],quality=s.get('quality') or '',source='site' if own else base)
     for i,(name,url,_) in extra_ru.items():
         pool.setdefault(url,dict(channel=i,url=url,mode='single',name=name,rus=True,cats=[],country=i.split('.')[-1].upper(),source='Free-TV/IPTV'))
@@ -595,6 +601,11 @@ RTRPlaneta - РТР Планета"""
 names={k+'.ru':(v,n) for k,v,n in (line.split(' ',2) for line in mapping.splitlines())}
 names.update({'CGTNRussian.cn':('2268','CGTN Русский'),'EuronewsRussian.fr':('2266','Euronews Русский'),
               'Belarus5.by':('2541','Беларусь 5'),'TVRain.nl':('2399','Дождь')})
+for key,title in zip(
+    'AutoGid BirmaPlay ClassicMusic KinoAction KinoArt KinoAsia KinoDetektiv KinoDok KinoDrama KinoFantastika KinoKlassika KinoKomediya KinoMistika KinoSemya MedZdrav Play ReceptyGurmana SirtakiTV TeleNovella TV'.split(),
+    'АвтоГид|Бирма Play|Классическая музыка|КиноЭкшен|КиноАрт|КиноАзия|КиноДетектив|КиноДок|КиноДрама|КиноФантастика|КиноКлассика|КиноКомедия|КиноМистика|КиноСемья|МедЗдрав|Play|Рецепты гурмана|Сиртаки ТВ|ТелеНовелла|ТВ'.split('|')):
+    names.setdefault('CityEden'+key+'.ru',('-', 'Сити Эдем '+title))
+
 def logo(item):
     i,urls=item
     for u in urls:
@@ -656,6 +667,9 @@ def confirm(rows):
 groups='Федеральные|Региональные|Кино и сериалы|Спорт|Мультфильмы|Детские|Новости|Музыкальные|Развлекательные|Познавательные|Документальные|Путешествия|Международные|Радио|4K UHD'.split('|')
 def cinema_group(x):
     k=x['channel'].split('.')[0]
+    if k=='CityEdenKinoDok': return 'Документальные'
+    if k=='CityEdenKinoKlassika': return 'Кино • Классика'
+    if k=='CityEdenKinoDetektiv': return 'Детективы и криминал'
     if k=='TvoyeTVYumor': return 'Юмор'
     if k in ('Smotrim100Gorkogo','Smotrim100Klassika'): return 'Кино • Классика'
     if k=='SmotrimTainy': return 'Тайны и расследования'
@@ -763,6 +777,14 @@ def batch(index,total):
     icons=logos({x['channel'] for x in rows if 'play' in x})
     time.sleep(14)
     confirm(rows)
+    # Retry only previously published feeds with no successful alternative.
+    ok={x['channel'] for x in rows if x.get('confirmed')}
+    retry=[x for x in rows if x['url'] in previous and x['channel'] not in ok and 'play' in x]
+    if retry:
+        time.sleep(18)
+        confirm(retry)
+        for x in retry:
+            if x.get('confirmed'): x.pop('repeat_error',None)
     print('Проверено',len(rows),'подтверждено',sum(bool(x.get('confirmed')) for x in rows))
     Path(f'part-{index}.json').write_text(json.dumps([rows,icons]))
 
