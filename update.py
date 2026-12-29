@@ -150,6 +150,60 @@ def public_cdn(c,h,u,base):
 extra_ru={'Spas.ru': ('Спас', 'https://spas.mediacdn.ru/cdn/spas/playlist.m3u8', 'https://i.imgur.com/A6Cqsom.jpeg'), 'RTDocumentary.ru': ('RT Д Русский', 'https://hls.rt.com/hls/rtdru.m3u8', 'https://i.imgur.com/v5fpEBo.png'), 'CGTNRussian.cn': ('CGTN Pусский', 'https://news.cgtn.com/resource/live/russian/cgtn-r.m3u8', 'https://i.imgur.com/fMsJYzl.png'), 'Arkhyz24.ru': ('Архыз 24', 'https://live.mediacdn.ru/sr1/arhis24/playlist_hdhigh.m3u8', 'https://i.imgur.com/mve0sSS.png'), 'Lugansk24.ua': ('Луганск 24', 'https://tv.gtrklnr.ru/hls/Lugansk24.m3u8', 'https://i.imgur.com/YnLFQnt.png'), 'Saratov24.ru': ('Саратов 24', 'https://saratov24.tv/online/playlist.php', 'https://i.imgur.com/Y5G3ET6.png'), 'Tolyatti24.ru': ('Тольятти 24', 'https://tvtogliatti24.ru/hls/live1080/index.m3u8', 'https://i.imgur.com/5jVKopE.png'), 'Yakutiya24.ru': ('Якутия 24', 'https://live-saha.cdnvideo.ru/saha2/yak24rtmp_live.smil/playlist.m3u8', 'https://i.imgur.com/2BAQklm.png'), 'NebesaTV7.ru': ('Небеса ТВ7', 'https://vod.tv7.fi/tv7-ru/tv7-ru.smil/playlist.m3u8', 'https://www.nebesatv7.com/wp-content/themes/tv7-theme/assets/img/logo_nebesa_short.png'), 'Sever.ru': ('Север', 'https://live.mediacdn.ru/sr1/sever/playlist.m3u8', 'https://i.imgur.com/sTOQLYl.png'), 'SmotrimMelodramy.ru': ('Смотрим: Мелодрамы', 'https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-02.smil/playlist.m3u8', 'https://cdn-st1.smotrim.ru/vh/pictures/r/456/967/6.png'), 'SmotrimTainy.ru': ('Смотрим: Тайны', 'https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-07.smil/playlist.m3u8', 'https://cdn-st3.smotrim.ru/vh/pictures/r/456/396/2.png'), 'U.ru': ('Ю', 'https://strm.yandex.ru/kal/utv/utv0.m3u8', 'https://upload.wikimedia.org/wikipedia/ru/a/ac/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_%D1%82%D0%B5%D0%BB%D0%B5%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D0%B0_%C2%AB%D0%AE%C2%BB_%28%D1%81_3_%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F_2018_%D0%B3%D0%BE%D0%B4%D0%B0%29.png')}
 # Reviewed URLs from Tivinor/tivinor, tivinor.m3u. Never ingest arbitrary signed links.
 tivinor={
+
+ "http://yellow.garant.tv/glazov24/stream.m3u8": [
+  "Glazov.ru",
+  "Жизнь Глазова"
+ ],
+ "https://dvhome.ru/hls/tv.m3u8": [
+  "Asino.ru",
+  "Асино-ТВ"
+ ],
+ "https://lifecam.sigma-ktv.ru/eshche/tracks-v1a1/mono.ts.m3u8": [
+  "Eshche.ru",
+  "Ещё (Новый Уренгой)"
+ ],
+ "https://lifecam.sigma-ktv.ru/ctv/tracks-v2a1/index.m3u8": [
+  "SITVUrengoy.ru",
+  "СИ ТВ (Новый Уренгой)"
+ ],
+ "https://zrnr369ssda.a.trbcdn.net/livemaster/rpwpuqsjap_tvstv/tracks-v1a1/mono.m3u8": [
+  "Teleos1.ru",
+  "ТЕЛЕОС 1"
+ ],
+ "https://stream.trafjam.ru/tvcom/studio/tracks-v1a1/rewind-43200.m3u8": [
+  "Tivicom.ru",
+  "Тивиком"
+ ],
+ "https://e10-ll.facecast.net/rtv/0.m3u8": [
+  "Ramenskoe.ru",
+  "Раменское ТВ"
+ ],
+ "https://yaroslavl.mediacdn.ru/cdn/pervyaroslavsk/tracks-v1a1/mono.m3u8": [
+  "Yaroslavl1.ru",
+  "Первый Ярославский"
+ ],
+ "https://live3.mediacdn.ru/sr1/tro/playlist_1.5M.m3u8": [
+  "BelRos.ru",
+  "БелРос"
+ ],
+ "https://5f05e059699ae.streamlock.net/WEB_TBN/ngrp:TBN.stream-adaptive/chunklist.m3u8": [
+  "TBNRussia.ru",
+  "ТБН Россия"
+ ],
+ "http://live-nntv2.cdnvideo.ru/nntv2/cfd99gu0ai_nntv_tv/playlist.m3u8": [
+  "NNTV.ru",
+  "ННТВ"
+ ],
+ "https://online.guberniya.tv/hls/gub_3500K/Guberniya_HD_3500K.m3u8": [
+  "BryanskGub.ru",
+  "Брянская губерния"
+ ],
+ "https://tw2ywfm7jbp.a.trbcdn.net/livemaster/7phjk_live-papd7z4v92.smil/playlist.m3u8": [
+  "KolymaPlus.ru",
+  "Колыма-Плюс"
+ ]
+,
  "https://cdn-dvr.ntv.ru/sledstvie/tracks-v1a1/rewind-240.ts.m3u8": [
   "Sledstvie.ru",
   "Следствие вели..."
@@ -375,6 +429,20 @@ tivinor={
   "Первый вегетарианский"
  ]
 }
+# Russian-language catalog feeds on specific broadcaster delivery hosts.
+additional_hosts={
+    'HorosheeKino.ru':'live-rian.cdnvideo.ru','VitrinaTV.ru':'live-11cinema.cdnvideo.ru',
+    'Yuvelirochka.ru':'live-uvelirochka.cdnvideo.ru','Leomax24.ru':'tvshops.bonus-tv.ru',
+    'Soyuzny.ru':'souzny.mediacdn.ru','Surgut24.ru':'sitv.ru',
+    'HuzurTV.ru':'hls-mycdn08724960135.cdnvideo.ru','FONTV.ru':'fontvlive.mediacdn.ru',
+    'TNVPlanet.ru':'planeta.mediacdn.ru','TNVTatarstan.ru':'user91229.clients-cdnnow.ru',
+    'ETVPlus.ee':'sb.err.ee','JibekJoly.kz':'stream.qazcdn.net',
+    'SilkWayCinema.kz':'stream.qazcdn.net','RTBalkan.ru':'rt-srb.rttv.com',
+    'STV.by':'ctv.dc.beltelecom.by','RadioMir.by':'stream1.dc.beltelecom.by',
+    'ShoppingLive.ru':'nonmirya7cc.a.trbcdn.net','Magnat.ru':'s1.tv-nano.com',
+    'AbazaTV.ru':'public.apsny.camera','MMATVcom.ru':'streams2.sofast.tv',
+    'TvoeTV.ru':'tvoetv.space','TVManaRusskiy.pt':'w1.manasat.com',
+}
 def candidates(load):
     channels={c['id']:c for c in load('channels') if not c['closed'] and not c['is_nsfw']}
     langs={(f['channel'],f['id']):f['languages'] for f in load('feeds') if 'rus' in f['languages']}
@@ -390,8 +458,9 @@ def candidates(load):
         if not (u.startswith('https://') or u.startswith('http://')) or '?' in u or not u.endswith('.m3u8'): continue
         if re.search(r'/vgtrk/(?!0/).*/russia|antenna-tv|thatsoretro|toonamiaftermath|botflix|denvs|30a-tv|patefona|tvpro-online|a21network|rutvkids|moymir|ntv-spb|plus\d|dubl\d|/ntv[1-9]|/vgtrk/[1-9]',u):continue
         own=w and '.' in w and (h==w or h.endswith('.'+w))
-        if not (dedicated.get(i)==h or own or public_cdn(c,h,u,base) or base in networks or h in EXTRA or h in 'live-gtrk.smotrim.ru stream.smotrim.ru live.smotrim.ru cdn.ntv.ru hls.mirtv.cdnvideo.ru bridgemedia-hls.cdnvideo.ru'.split()):continue
+        if not (additional_hosts.get(i)==h or dedicated.get(i)==h or own or public_cdn(c,h,u,base) or base in networks or h in EXTRA or h in 'live-gtrk.smotrim.ru stream.smotrim.ru live.smotrim.ru cdn.ntv.ru hls.mirtv.cdnvideo.ru bridgemedia-hls.cdnvideo.ru'.split()):continue
         mode='multi' if len(langs[i,s['feed']])>1 else ('ntv' if h=='cdn-dvr.ntv.ru' else 'single')
+        if additional_hosts.get(i)==h: mode='speech'
         pool[u]=dict(channel=i,url=u,mode=mode,name=c['name'],alt=c['alt_names'],cats=c['categories'],site=c['website'],rus=True,feed=s['feed'],country=c['country'],quality=s.get('quality') or '',source='site' if own else base)
     for i,(name,url,_) in extra_ru.items():
         pool.setdefault(url,dict(channel=i,url=url,mode='single',name=name,rus=True,cats=[],country=i.split('.')[-1].upper(),source='Free-TV/IPTV'))
@@ -680,10 +749,11 @@ def batch(index,total):
     pool=[x for x in streams if (0 if x['channel'] in ntv else int(hashlib.sha256(x['channel'].encode()).hexdigest(),16)%total)==index]
     random.shuffle(pool)
     limits=collections.defaultdict(lambda:threading.Semaphore(2))
+    previous=set(Path('playlist.m3u').read_text(encoding='utf8').splitlines()) if Path('playlist.m3u').exists() else set()
     def one(x):
         with limits[urlsplit(x['url']).hostname]:
             probe(x)
-            if cinema_group(x) and 'play' not in x:
+            if (cinema_group(x) or x['url'] in previous) and 'play' not in x:
                 time.sleep(3)
                 x.pop('error',None)
                 probe(x)
