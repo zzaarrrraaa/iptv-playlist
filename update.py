@@ -450,7 +450,74 @@ def city_eden(i,c,u):
     return (i in public and c.get('website')=='https://www.cityeden.info/'
             and u=='https://cityeden.catcast.tv/content/'+public[i]+'/index.m3u8')
 
-def candidates(load):
+TARGET=5000
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*args):
+        return None
+
+def public_page(url):
+    import socket,ipaddress
+    host=urlsplit(url).hostname
+    if not all(ipaddress.ip_address(x[4][0]).is_global for x in socket.getaddrinfo(host,443)):
+        return ''
+    with urllib.request.build_opener(NoRedirect).open(url,timeout=5) as r:
+        return r.read(1500000).decode('utf8','ignore').replace('\\/','/')
+
+def find_live(site,read=public_page):
+    host=urlsplit(site).hostname
+    page=read(site)
+    for step in range(2):
+        urls=set()
+        if re.search(r'прямой эфир|смотреть онлайн|live broadcast',page,re.I):
+            for u in re.findall(r"""https://[a-zA-Z0-9.-]+/[\w./-]+\.m3u8(?=["'\s<])""",page):
+                h=urlsplit(u).hostname
+                if not (h==host or h.endswith('.'+host.removeprefix('www.'))): continue
+                if re.search(r'cam|preview|trailer|vod|archive|token|\.mp4|[a-f0-9]{24}',u,re.I): continue
+                if re.search(r'live|stream|/hls/|/efir/',u,re.I): urls.add(u)
+        if urls: return next(iter(urls)) if len(urls)==1 else None
+        if step: break
+        links=re.findall(r"""href=["']([^"']+)["']""",page,re.I)
+        live=next((urljoin(site,p) for p in links if re.fullmatch(
+            r'https://'+re.escape(host)+r'/(?:live|online|efir|pryamoy-efir|tv-online)/?',urljoin(site,p))),None)
+        if not live or live==site: break
+        page=read(live)
+
+def discover(pool,channels,langs):
+    old=Path('playlist.m3u').read_text(encoding='utf8') if Path('playlist.m3u').exists() else ''
+    known={x['channel'] for x in pool.values()}
+    russian={i for i,f in langs}
+    hosts=collections.Counter(urlsplit(c['website']).hostname for c in channels.values() if c.get('website'))
+    sites=[]
+    for i in sorted((russian-known)-{None}):
+        c=channels.get(i)
+        if not c or i in names or not i.endswith('.ru') or i.startswith(('CityEden','ANTENNA','IPTVPLAY')): continue
+        site=c.get('website') or ''
+        if not re.fullmatch(r'https://[a-zA-Z0-9.-]+\.ru(?:/[\w./-]*)?',site): continue
+        if hosts[urlsplit(site).hostname]!=1: continue
+        sites.append((i,site))
+    # Revisit published sources each run. Rotate the rest in small groups.
+    previous=set(re.findall(r'tvg-id="([^"]+)"',old))
+    keep=[p for p in sites if p[0] in previous]
+    remaining=[p for p in sites if p[0] not in previous]
+    if remaining and old.count('#EXTINF:')<TARGET:
+        start=(int(os.getenv('GITHUB_RUN_NUMBER','0'))*8)%len(remaining)
+        keep+=(remaining[start:]+remaining[:start])[:8]
+    def lookup(pair):
+        i,site=pair
+        try: return i,site,find_live(site)
+        except Exception as error:
+            print(i,type(error).__name__)
+            return i,site,None
+    with cf.ThreadPoolExecutor(4) as ex:
+        for i,site,u in ex.map(lookup,keep):
+            if not u or u in pool: continue
+            c=channels[i]
+            pool[u]=dict(channel=i,url=u,mode='speech',name=c['name'],rus=True,
+                         cats=c['categories'],country='RU',source=site)
+    print('Проверено сайтов вещателей',len(keep))
+
+def candidates(load,search=False):
     channels={c['id']:c for c in load('channels') if not c['closed'] and not c['is_nsfw']}
     langs={(f['channel'],f['id']):f['languages'] for f in load('feeds') if 'rus' in f['languages']}
     pool={}
@@ -491,6 +558,7 @@ def candidates(load):
         }.items() if any(i==f"{'Tiv' if isinstance(j,int) else ''}{j}.ru" for j in ids)),None)
         pool.setdefault(url,dict(channel=i,url=url,mode='speech',name=name,rus=True,
             cats=[cat] if cat else [],country='RU',source='Tivinor'))
+    if search: discover(pool,channels,langs)
     return list(pool.values())
 EPG='https://epg.one/edem.xml.gz'
 mapping="""Kino24 - Кино 24
@@ -767,10 +835,13 @@ def render(rows,icons,active):
     with open('changes.log','a',encoding='utf8') as f: print(*changes,sep='\n',file=f)
     stats=dict(utc=stamp,urls=len(rows),channels=len({x['channel'] for x in rows}),first_pass=len({x['channel'] for x in rows if 'play' in x}),confirmed=len(entries),thematic=len(films),with_guide_and_logo=len(strict))
     print(stats)
+    if os.getenv('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
+            print(f"Проверено адресов {len(rows)}. Каналов в плейлисте {len(entries)} из {TARGET}.",file=summary)
     Path('report.json').write_text(json.dumps(dict(stats=stats,tests=rows),ensure_ascii=False,indent=2),encoding='utf8')
 
 def batch(index,total):
-    streams=candidates(load)
+    streams=candidates(load,search=index==0)
     ntv={x['channel'] for x in streams if x['mode'] in ('ntv','speech')}
     pool=[x for x in streams if (0 if x['channel'] in ntv else int(hashlib.sha256(x['channel'].encode()).hexdigest(),16)%total)==index]
     random.shuffle(pool)
