@@ -87,15 +87,15 @@ def check(u,depth=0,mode='single'):
         language=audio.get('tags',{}).get('language','und').lower()
         if mode=='multi' and language not in ('ru','rus'): raise ValueError('нет подтверждённой русской дорожки')
         if language not in ('rus','ru','und',''):
-            if mode!='ntv': raise ValueError('другая аудиодорожка')
+            if mode!='ntv' and not (mode=='speech' and urlsplit(u).hostname=='cdn-dvr.ntv.ru'): raise ValueError('другая аудиодорожка')
             disputed=True
-        if mode=='ntv': samples.append(header+data)
+        if mode in ('ntv','speech'): samples.append(header+data)
         if audible(header+data): has_sound=True
         heights.append(height)
         if len(heights)==1: first=data[:16384]
         elif data[:16384]==first: raise ValueError('одинаковые сегменты')
     if not has_sound: raise ValueError('тишина или ошибка декодирования')
-    if disputed and not russian_speech(samples): raise ValueError('русская речь не подтверждена')
+    if (disputed or mode=="speech") and not russian_speech(samples): raise ValueError('русская речь не подтверждена')
     return min(heights),u,parts[-1]
 def probe(x):
     try:
@@ -148,6 +148,233 @@ def public_cdn(c,h,u,base):
     return any(len(key(k))>=4 and key(k) in key(u.split('://')[1]) for k in [c['name'],c['id'].split('.')[0]])
 # Supplementary broadcaster links from Free-TV/IPTV, playlist.m3u8
 extra_ru={'Spas.ru': ('Спас', 'https://spas.mediacdn.ru/cdn/spas/playlist.m3u8', 'https://i.imgur.com/A6Cqsom.jpeg'), 'RTDocumentary.ru': ('RT Д Русский', 'https://hls.rt.com/hls/rtdru.m3u8', 'https://i.imgur.com/v5fpEBo.png'), 'CGTNRussian.cn': ('CGTN Pусский', 'https://news.cgtn.com/resource/live/russian/cgtn-r.m3u8', 'https://i.imgur.com/fMsJYzl.png'), 'Arkhyz24.ru': ('Архыз 24', 'https://live.mediacdn.ru/sr1/arhis24/playlist_hdhigh.m3u8', 'https://i.imgur.com/mve0sSS.png'), 'Lugansk24.ua': ('Луганск 24', 'https://tv.gtrklnr.ru/hls/Lugansk24.m3u8', 'https://i.imgur.com/YnLFQnt.png'), 'Saratov24.ru': ('Саратов 24', 'https://saratov24.tv/online/playlist.php', 'https://i.imgur.com/Y5G3ET6.png'), 'Tolyatti24.ru': ('Тольятти 24', 'https://tvtogliatti24.ru/hls/live1080/index.m3u8', 'https://i.imgur.com/5jVKopE.png'), 'Yakutiya24.ru': ('Якутия 24', 'https://live-saha.cdnvideo.ru/saha2/yak24rtmp_live.smil/playlist.m3u8', 'https://i.imgur.com/2BAQklm.png'), 'NebesaTV7.ru': ('Небеса ТВ7', 'https://vod.tv7.fi/tv7-ru/tv7-ru.smil/playlist.m3u8', 'https://www.nebesatv7.com/wp-content/themes/tv7-theme/assets/img/logo_nebesa_short.png'), 'Sever.ru': ('Север', 'https://live.mediacdn.ru/sr1/sever/playlist.m3u8', 'https://i.imgur.com/sTOQLYl.png'), 'SmotrimMelodramy.ru': ('Смотрим: Мелодрамы', 'https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-02.smil/playlist.m3u8', 'https://cdn-st1.smotrim.ru/vh/pictures/r/456/967/6.png'), 'SmotrimTainy.ru': ('Смотрим: Тайны', 'https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-07.smil/playlist.m3u8', 'https://cdn-st3.smotrim.ru/vh/pictures/r/456/396/2.png'), 'U.ru': ('Ю', 'https://strm.yandex.ru/kal/utv/utv0.m3u8', 'https://upload.wikimedia.org/wikipedia/ru/a/ac/%D0%9B%D0%BE%D0%B3%D0%BE%D1%82%D0%B8%D0%BF_%D1%82%D0%B5%D0%BB%D0%B5%D0%BA%D0%B0%D0%BD%D0%B0%D0%BB%D0%B0_%C2%AB%D0%AE%C2%BB_%28%D1%81_3_%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F_2018_%D0%B3%D0%BE%D0%B4%D0%B0%29.png')}
+# Reviewed URLs from Tivinor/tivinor, tivinor.m3u. Never ingest arbitrary signed links.
+tivinor={
+ "https://cdn-dvr.ntv.ru/sledstvie/tracks-v1a1/rewind-240.ts.m3u8": [
+  "Sledstvie.ru",
+  "Следствие вели..."
+ ],
+ "https://cdn-dvr.ntv.ru/svoya_igra/tracks-v1a1/rewind-240.ts.m3u8": [
+  "SvoyaIgra.ru",
+  "Своя Игра"
+ ],
+ "https://cdn-dvr.ntv.ru/Super/tracks-v1a1/rewind-240.ts.m3u8": [
+  "TySuper.ru",
+  "Ты супер !"
+ ],
+ "https://cdn.ntv.ru/th_style/tracks-v1a1/playlist.m3u8": [
+  "NTVStyle.ru",
+  "НТВ Стиль"
+ ],
+ "https://cdn.ntv.ru/unknown_russia/tracks-v1a1/playlist.m3u8": [
+  "UnknownRussia.ru",
+  "Неизвестная Россия"
+ ],
+ "https://stream.smotrim.ru/hls/lentv24/playlist_5.m3u8": [
+  "LenTV24.ru",
+  "Лен ТВ 24"
+ ],
+ "http://live-3.otcnet.ru/dimgrad/index.m3u8": [
+  "Tiv106.ru",
+  "ДимГрад 24"
+ ],
+ "http://live-3.otcnet.ru/sportivny/index.m3u8": [
+  "Tiv107.ru",
+  "Спортивный"
+ ],
+ "http://stitch.teletarget.ru/vintera/sovietmovie/index.m3u8": [
+  "Tiv108.ru",
+  "Советское кино"
+ ],
+ "http://stitch.teletarget.ru/vintera/movieseason/index.m3u8": [
+  "Tiv109.ru",
+  "КиноСезон"
+ ],
+ "https://stitch.teletarget.ru/vintera/novellatv/index.m3u8": [
+  "Tiv110.ru",
+  "Novella TV"
+ ],
+ "https://stitch.teletarget.ru/peerstv/movieclassic/index.m3u8": [
+  "Tiv111.ru",
+  "Классика Кино"
+ ],
+ "https://sirius.movify.tv/MovifyKino_Mpeg4/video.m3u8": [
+  "Tiv112.ru",
+  "Movify Kino"
+ ],
+ "http://sochinskayatrk.ru/hdtv/hls/CTPK_400/playlist.m3u8": [
+  "Tiv113.ru",
+  "СТРК"
+ ],
+ "http://stitch.teletarget.ru/vintera/terra/index.m3u8": [
+  "Tiv114.ru",
+  "Terra Incognita"
+ ],
+ "https://venera.movify.tv/MamontRu/tracks-v1a1/mono.ts.m3u8": [
+  "Tiv115.ru",
+  "Мамонтенок ТВ"
+ ],
+ "https://venera.movify.tv/PingvinRu/tracks-v1a1/mono.ts.m3u8": [
+  "Tiv116.ru",
+  "Пингвин"
+ ],
+ "https://venera.movify.tv/Multimania_16_9/tracks-v1a1/mono.ts.m3u8": [
+  "Tiv117.ru",
+  "Мультимания"
+ ],
+ "https://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8": [
+  "Tiv118.ru",
+  "Матч ТВ"
+ ],
+ "https://streaming.astrakhan.ru/astrakhanrusporthd/tracks-v3a1/mono.ts.m3u8": [
+  "Tiv119.ru",
+  "Астрахань.Ru Sport"
+ ],
+ "http://bl.video.matchtv.ru/media/playlist/free_d46d0cf1712c0542ec7fd4f0808f600a_hd/17_89756005/1080/e6bef86de8a133cd7b27deb040758a00/4796141934.m3u8": [
+  "Tiv118.ru",
+  "Матч ТВ"
+ ],
+ "http://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8": [
+  "Tiv119.ru",
+  "Астрахань.Ru Sport"
+ ],
+ "http://streaming.astrakhan.ru/astrakhanrusporthd/tracks-v1a1/mono.ts.m3u8": [
+  "Tiv119.ru",
+  "Астрахань.Ru Sport"
+ ],
+ "http://streaming.astrakhan.ru/astrakhanrulivehd/tracks-v3a1/mono.ts.m3u8": [
+  "Tiv120.ru",
+  "Астрахань.Ru TV"
+ ],
+ "http://flussonic.powernet.com.ru/volplus/tracks-v1a1/index.m3u8": [
+  "Tiv121.ru",
+  "Волжский Плюс"
+ ],
+ "https://st-stream.danpro.ru/KG_DantserTV/index.m3u8": [
+  "Tiv122.ru",
+  "Данцер ТВ (Когалым)"
+ ],
+ "https://st-stream.danpro.ru/LG_DantserTV/index.m3u8": [
+  "Tiv123.ru",
+  "Данцер ТВ (Лангепас)"
+ ],
+ "https://st-stream.danpro.ru/ST_DantserTV/index.m3u8": [
+  "Tiv124.ru",
+  "Данцер ТВ (Стрежевой)"
+ ],
+ "https://live-3.otcnet.ru/dimgrad/index.m3u8": [
+  "Tiv106.ru",
+  "ДимГрад 24"
+ ],
+ "http://live-krtv.cdnvideo.ru/krtv/krtv.sdp/playlist.m3u8": [
+  "Tiv125.ru",
+  "КРТВ (Красногорск)"
+ ],
+ "http://streaming.astrakhan.ru/telplushd/tracks-v1a1/mono.ts.m3u8": [
+  "Tiv126.ru",
+  "Культ Медиа ТВ (Астрахань)"
+ ],
+ "https://www.omsk-kprf.ru/hls/stream.m3u8": [
+  "Tiv127.ru",
+  "Обком ТВ (Омск)"
+ ],
+ "http://live.overtime26.ru/app/potok/playlist.m3u8": [
+  "Tiv128.ru",
+  "Овертайм ТВ"
+ ],
+ "http://online-video.rbc.ru/kuban/index.m3u8": [
+  "Tiv129.ru",
+  "РБК ТВ (Краснодар)"
+ ],
+ "http://online-video.rbc.ru/spb/3/chunklist.m3u8": [
+  "Tiv130.ru",
+  "РБК ТВ (Санкт-Петербург)"
+ ],
+ "http://online-video.rbc.ru/chr/index.m3u8": [
+  "Tiv131.ru",
+  "РБК ТВ (Черноземье)"
+ ],
+ "https://ctv7.ru/live/index.m3u8": [
+  "Tiv132.ru",
+  "ТВ7 (Абакан)"
+ ],
+ "http://tosnotv.ru/hlsshare/video.m3u8": [
+  "Tiv133.ru",
+  "Тосно ТВ"
+ ],
+ "http://stream.novouralsk-news.ru/echotv24/live.m3u8": [
+  "Tiv134.ru",
+  "Эхо ТВ 24 (Новоуральск)"
+ ],
+ "http://live-echotv.cdnvideo.ru/echotv/echotv.sdp/playlist.m3u8": [
+  "Tiv135.ru",
+  "Эхо ТВ"
+ ],
+ "https://tass-hls.servicecdn.ru/httpstreamer/tass-loop-main.stream_480p/playlist.m3u8": [
+  "Tiv136.ru",
+  "ТАСС"
+ ],
+ "https://streaming.astrakhan.ru/telplushd/tracks-v1a1/mono.m3u8": [
+  "Tiv126.ru",
+  "Культ Медиа ТВ (Астрахань)"
+ ],
+ "https://bst.bratsk.ru/hls/bst2/sd/stream.m3u8": [
+  "Tiv137.ru",
+  "БСТ Братск"
+ ],
+ "https://12channel.bonus-tv.ru/cdn/12channel/playlist_hdhigh.m3u8": [
+  "Tiv138.ru",
+  "12 канал Омск"
+ ],
+ "http://stream.novouralsk-news.ru/echotv24/echotv24-576p.m3u8": [
+  "Tiv134.ru",
+  "Эхо ТВ 24 (Новоуральск)"
+ ],
+ "https://tosnotv.ru/hlsshare/video.m3u8": [
+  "Tiv133.ru",
+  "Тосно ТВ"
+ ],
+ "https://streaming.astrakhan.ru/astrakhan24/tracks-v2a1/mono.m3u8": [
+  "Tiv140.ru",
+  "Астрахань 24"
+ ],
+ "https://live-mordovia24.cdnvideo.ru/mordovia24/streamtr/tracks-v1a1/mono.m3u8": [
+  "Tiv141.ru",
+  "Мордовия 24"
+ ],
+ "https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8": [
+  "Tiv119.ru",
+  "Астрахань.Ru Sport"
+ ],
+ "https://online-video.rbc.ru/spb/rbctv_spb.m3u8": [
+  "Tiv130.ru",
+  "РБК ТВ (Санкт-Петербург)"
+ ],
+ "https://streaming.astrakhan.ru/astrakhan24/playlist.m3u8": [
+  "Tiv140.ru",
+  "Астрахань 24"
+ ],
+ "http://12channel.bonus-tv.ru/cdn/12channel/playlist_hdhigh.m3u8": [
+  "Tiv138.ru",
+  "12 канал Омск"
+ ],
+ "http://bst.bratsk.ru/hls/bst2/index.m3u8": [
+  "Tiv137.ru",
+  "БСТ Братск"
+ ],
+ "https://vd.obltv.ru/watch/air_hd.m3u8": [
+  "Tiv143.ru",
+  "ОТВ Екатеринбург"
+ ],
+ "https://live-mordovia24.cdnvideo.ru/mordovia24/streamtr/playlist.m3u8": [
+  "Tiv141.ru",
+  "Мордовия 24"
+ ],
+ "http://live-3.otcnet.ru/wfcrus/index.m3u8": [
+  "Tiv144.ru",
+  "Первый вегетарианский"
+ ]
+}
 def candidates(load):
     channels={c['id']:c for c in load('channels') if not c['closed'] and not c['is_nsfw']}
     langs={(f['channel'],f['id']):f['languages'] for f in load('feeds') if 'rus' in f['languages']}
@@ -168,6 +395,15 @@ def candidates(load):
         pool[u]=dict(channel=i,url=u,mode=mode,name=c['name'],alt=c['alt_names'],cats=c['categories'],site=c['website'],rus=True,feed=s['feed'],country=c['country'],quality=s.get('quality') or '',source='site' if own else base)
     for i,(name,url,_) in extra_ru.items():
         pool.setdefault(url,dict(channel=i,url=url,mode='single',name=name,rus=True,cats=[],country=i.split('.')[-1].upper(),source='Free-TV/IPTV'))
+    for url,(i,name) in tivinor.items():
+        cat=next((k for k,ids in {
+            'movies':[108,109,110,111,112], 'sports':[107,118,119,128],
+            'kids':[115,116,117], 'news':[129,130,131,136],
+            'education':[114,144], 'entertainment':['SvoyaIgra','TySuper'],
+            'documentary':['UnknownRussia','Sledstvie']
+        }.items() if any(i==f"{'Tiv' if isinstance(j,int) else ''}{j}.ru" for j in ids)),None)
+        pool.setdefault(url,dict(channel=i,url=url,mode='speech',name=name,rus=True,
+            cats=[cat] if cat else [],country='RU',source='Tivinor'))
     return list(pool.values())
 EPG='https://epg.one/edem.xml.gz'
 mapping="""Kino24 - Кино 24
@@ -440,7 +676,7 @@ def render(rows,icons,active):
 
 def batch(index,total):
     streams=candidates(load)
-    ntv={x['channel'] for x in streams if x['mode']=='ntv'}
+    ntv={x['channel'] for x in streams if x['mode'] in ('ntv','speech')}
     pool=[x for x in streams if (0 if x['channel'] in ntv else int(hashlib.sha256(x['channel'].encode()).hexdigest(),16)%total)==index]
     random.shuffle(pool)
     limits=collections.defaultdict(lambda:threading.Semaphore(2))
