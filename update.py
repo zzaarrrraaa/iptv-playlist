@@ -8,7 +8,7 @@ import io,ssl,urllib.request,subprocess,hashlib,threading,collections,random,sys
 context=ssl.create_default_context()
 def get(url,limit=16000000):
     if urlsplit(url).scheme not in ('http','https'): raise ValueError('unsupported protocol')
-    with urllib.request.urlopen(url,timeout=90 if limit>16000000 else 9,context=context) as r:
+    with urllib.request.urlopen(url,timeout=90 if limit>24000000 else 15 if limit==24000000 else 9,context=context) as r:
         data=r.read(limit+1)
         if len(data)>limit: raise ValueError('oversize')
         if data.startswith(b'\x1f\x8b') and not url.endswith('.gz'):
@@ -472,6 +472,16 @@ def candidates(load):
         pool[u]=dict(channel=i,url=u,mode=mode,name=c['name'],alt=c['alt_names'],cats=c['categories'],site=c['website'],rus=True,feed=s['feed'],country=c['country'],quality=s.get('quality') or '',source='site' if own else base)
     for i,(name,url,_) in extra_ru.items():
         pool.setdefault(url,dict(channel=i,url=url,mode='single',name=name,rus=True,cats=[],country=i.split('.')[-1].upper(),source='Free-TV/IPTV'))
+    # Direct HLS published on the broadcasters' public live pages.
+    for i,name,site,url in [
+        ('Channel8International.ru','8 канал International','http://8tv.ru/europe/','http://live-11cinema.cdnvideo.net/11cinemanet/11cinemanet/playlist.m3u8'),
+        ('KaleidoscopeTV.ru','Калейдоскоп ТВ','http://www.kaleidoskoptv.tv/online/','https://serv25.vintera.tv/kaleidoscop/kaleidoscop_sd/playlist.m3u8'),
+        ('NSK49.ru','49 канал Новосибирск','https://nsk49.ru/','https://nsk49.iptv2022.com/index.m3u8'),
+        ('NashaTema.ru','Наша Тема','https://nashatema.tv/online/','http://live-1.otcnet.ru:80/nashatema1/index.m3u8'),
+        ('Kvarc.ru','ТВ Кварц','https://tvpodolsk.ru/index.php','https://video.quartztelecom.ru:18080/hls/9536913/c8de8fe65f169bd00a80/playlist.m3u8')
+    ]:
+        pool[url]=dict(channel=i,url=url,mode='speech',name=name,rus=True,
+                       cats=channels.get(i,{}).get('categories',[]),country='RU',source=site)
     for url,(i,name) in tivinor.items():
         cat=next((k for k,ids in {
             'movies':[108,109,110,111,112], 'sports':[107,118,119,128],
