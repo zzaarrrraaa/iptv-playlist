@@ -445,9 +445,10 @@ additional_hosts={
 }
 # City Eden's named Catcast tenant and the separately hosted family feed.
 def city_eden(i,c,u):
-    return (i.startswith('CityEden') and c.get('website')=='https://www.cityeden.info/'
-            and (re.fullmatch(r'https://cityeden\.catcast\.tv/content/[0-9]+/index\.m3u8',u)
-                 or (i=='CityEdenKinoSemya.ru' and u=='https://v2.catcast.tv/content/38128/index.m3u8')))
+    # Public embedded players on cityeden.info, pages 0-64, 0-132 and 0-133.
+    public={'CityEdenTV.ru':'34246','CityEdenKinoAsia.ru':'34393','CityEdenBirmaPlay.ru':'34364'}
+    return (i in public and c.get('website')=='https://www.cityeden.info/'
+            and u=='https://cityeden.catcast.tv/content/'+public[i]+'/index.m3u8')
 
 def candidates(load):
     channels={c['id']:c for c in load('channels') if not c['closed'] and not c['is_nsfw']}
@@ -464,6 +465,7 @@ def candidates(load):
         if not (u.startswith('https://') or u.startswith('http://')) or '?' in u or not u.endswith('.m3u8'): continue
         if re.search(r'/vgtrk/(?!0/).*/russia|antenna-tv|thatsoretro|toonamiaftermath|botflix|denvs|30a-tv|patefona|tvpro-online|a21network|rutvkids|moymir|ntv-spb|plus\d|dubl\d|/ntv[1-9]|/vgtrk/[1-9]',u):continue
         own=w and '.' in w and (h==w or h.endswith('.'+w))
+        if i.startswith('CityEden') and not city_eden(i,c,u): continue
         if not (city_eden(i,c,u) or additional_hosts.get(i)==h or dedicated.get(i)==h or own or public_cdn(c,h,u,base) or base in networks or h in EXTRA or h in 'live-gtrk.smotrim.ru stream.smotrim.ru live.smotrim.ru cdn.ntv.ru hls.mirtv.cdnvideo.ru bridgemedia-hls.cdnvideo.ru'.split()):continue
         mode='multi' if len(langs[i,s['feed']])>1 else ('ntv' if h=='cdn-dvr.ntv.ru' else 'single')
         if city_eden(i,c,u) or additional_hosts.get(i)==h: mode='speech'
