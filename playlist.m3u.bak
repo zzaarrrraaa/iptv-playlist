@@ -3,6 +3,8 @@
 https://cdn-dvr.ntv.ru/Balabol/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Nevskiy.ru" tvg-name="НТВ Невский" tvg-logo="https://cdn2-static.ntv.ru/home/promo/24740/nevski_llive.jpg" group-title="Детективы и криминал",НТВ Невский
 https://cdn-dvr.ntv.ru/Nevskiy/index.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="Perviyotdel.ru" tvg-name="НТВ Первый отдел" tvg-logo="https://cdn2-static.ntv.ru/home/promo/24740/perv_otdel_llive.jpg" group-title="Детективы и криминал",НТВ Первый отдел
+https://cdn-dvr.ntv.ru/Perviy_otdel/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="5minuttishiny.ru" tvg-name="НТВ Пять минут тишины" tvg-logo="https://epg.one/img/9182.png" group-title="Детективы и криминал",НТВ Пять минут тишины
 https://cdn-dvr.ntv.ru/5_minut_tishiny/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Pes.ru" tvg-name="НТВ Пёс" tvg-logo="https://cdn2-static.ntv.ru/home/promo/24740/pes_llive.jpg" group-title="Детективы и криминал",НТВ Пёс
@@ -13,6 +15,8 @@ https://cdn-dvr.ntv.ru/Shef/index.m3u8
 https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-01.smil/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="HorosheeKino.ru" tvg-name="Horoshee Kino" tvg-logo="" group-title="Кино и сериалы",Horoshee Kino
 https://live-rian.cdnvideo.ru/rian/rus-radio/playlist.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="Tiv112.ru" tvg-name="Movify Kino" tvg-logo="" group-title="Кино и сериалы",Movify Kino
+https://sirius.movify.tv/MovifyKino_Mpeg4/video.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Tiv109.ru" tvg-name="КиноСезон" tvg-logo="" group-title="Кино и сериалы",КиноСезон
 http://stitch.teletarget.ru/vintera/movieseason/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Tiv111.ru" tvg-name="Классика Кино" tvg-logo="" group-title="Кино и сериалы",Классика Кино
@@ -25,22 +29,26 @@ https://cdn-dvr.ntv.ru/Skoraja_pomosh/index.m3u8
 https://cdn.ntv.ru/th_hit/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Smotrim100Muzhskoe.ru" tvg-name="Смотрим 100% Мужское" tvg-logo="" group-title="Кино и сериалы",Смотрим 100% Мужское
 https://stream.smotrim.ru/hls2/fasttv02/playlist_3.m3u8
-#EXTINF:-1 tvg-language="Russian" tvg-id="Smotrim100Serial.ru" tvg-name="Смотрим 100% Сериал" tvg-logo="" group-title="Кино и сериалы",Смотрим 100% Сериал
+#EXTINF:-1 tvg-language="Russian" tvg-id="Smotrim100Serial.ru" tvg-name="Смотрим 100% Сериал" tvg-logo="https://cdn.smotrim.ru/photobank/prod/small/157/380/60.jpg" group-title="Кино и сериалы",Смотрим 100% Сериал
 https://stream.smotrim.ru/hls3/fasttv10/playlist_1.m3u8
-#EXTINF:-1 tvg-language="Russian" tvg-id="Tiv108.ru" tvg-name="Советское кино" tvg-logo="" group-title="Кино и сериалы",Советское кино
-http://stitch.teletarget.ru/vintera/sovietmovie/index.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="Smotrim100Gorkogo.ru" tvg-name="Смотрим 100% Горького" tvg-logo="https://cdn.smotrim.ru/photobank/prod/large/156/126/56.jpg" group-title="Кино • Классика",Смотрим 100% Горького
+https://stream.smotrim.ru/hls2/fasttv07/playlist_3.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Smotrim100Klassika.ru" tvg-name="Смотрим 100% Классика" tvg-logo="" group-title="Кино • Классика",Смотрим 100% Классика
 https://stream.smotrim.ru/hls/fasttv03/playlist_3.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Smotrim100Lyubov.ru" tvg-name="Смотрим 100% Любовь" tvg-logo="" group-title="Кино • Мелодрамы",Смотрим 100% Любовь
-https://stream.smotrim.ru/hls/fasttv01/playlist_2.m3u8
+https://stream.smotrim.ru/hls2/fasttv01/playlist_2.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Smotrim100Detskoe.ru" tvg-name="Смотрим 100% Детское" tvg-logo="" group-title="Семейный эфир",Смотрим 100% Детское
-https://stream.smotrim.ru/hls2/fasttv05/playlist_3.m3u8
+https://stream.smotrim.ru/hls/fasttv05/playlist_3.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="Smotrim100Prazdnik.ru" tvg-name="Смотрим 100% Праздник" tvg-logo="" group-title="Семейный эфир",Смотрим 100% Праздник
+https://stream.smotrim.ru/hls/fasttv04/playlist_3.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="SmileTV.ru" tvg-name="Smile TV" tvg-logo="https://static.tildacdn.com/tild3936-3138-4234-b536-326531343933/-_13x.png" group-title="Детские",Smile TV
 https://5d23269b3ec0c.streamlock.net/WEB_Smilik/ngrp:Smilik.stream-adaptive/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Tooku.ru" tvg-name="Tooku" tvg-logo="https://tooku.ru/wp-content/uploads/2024/11/tooku-kanal-logo.png" group-title="Детские",Tooku
 http://live-saha.cdnvideo.ru/saha/tooky/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="740" tvg-name="Карусель" tvg-logo="https://epg.one/img/740.png" group-title="Детские",Карусель
 https://stream.smotrim.ru/hls2/karusel/playlist_3.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="Tiv117.ru" tvg-name="Мультимания" tvg-logo="" group-title="Детские",Мультимания
+https://venera.movify.tv/Multimania_16_9/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Tiv116.ru" tvg-name="Пингвин" tvg-logo="" group-title="Детские",Пингвин
 https://venera.movify.tv/PingvinRu/tracks-v1a1/mono.ts.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="2287" tvg-name="Радость моя" tvg-logo="https://epg.one/img/2287.png" group-title="Детские",Радость моя
@@ -53,10 +61,14 @@ https://rt-doc.rttv.com/dvr/rtdru/playlist.m3u8
 https://sofast-yupptv.vgcdn.net/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/4804aca3-dd54-43d1-8caa-0b836a76d9e9/manifest.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="UnknownRussia.ru" tvg-name="НТВ Неизвестная Россия" tvg-logo="https://epg.one/img/9015.png" group-title="Документальные",НТВ Неизвестная Россия
 https://cdn.ntv.ru/unknown_russia/tracks-v1a1/playlist.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="Nano.ru" tvg-name="Нано ТВ" tvg-logo="" group-title="Документальные",Нано ТВ
+http://s1.tv-nano.com/Nano_rec/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Sledstvie.ru" tvg-name="Следствие вели..." tvg-logo="" group-title="Документальные",Следствие вели...
 https://cdn-dvr.ntv.ru/sledstvie/tracks-v1a1/rewind-240.ts.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Belarus4.by" tvg-name="Belarus-4" tvg-logo="" group-title="Международные",Belarus-4
 https://live.dc.beltelecom.by/trkgomel/trkgomel.stream/playlist.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="JibekJoly.kz" tvg-name="Jibek Joly" tvg-logo="" group-title="Международные",Jibek Joly
+https://stream.qazcdn.net/ex6r514/jjtv/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="LifeTV.ee" tvg-name="Life TV" tvg-logo="" group-title="Международные",Life TV
 https://lifetv.bitflip.ee/live/stream1.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="RTViUS.us" tvg-name="RTVi US" tvg-logo="https://www.einpresswire.com/image/large/960869/logo-rtvi-us.png#676x536" group-title="Международные",RTVi US
@@ -65,14 +77,12 @@ https://amg17233-amg17233c1-wisptv-us-6409.playouts.now.amagi.tv/playlist.m3u8
 http://dc.tbnbaltia.eu:8088/dvr/rewind-21600.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="TDK42.kz" tvg-name="TDK 42" tvg-logo="" group-title="Международные",TDK 42
 https://live-tdk42kz.cdnvideo.ru/tdk42kz/tdk42kz_720.smil/playlist.m3u8
-#EXTINF:-1 tvg-language="Russian" tvg-id="TVManaRusskiy.pt" tvg-name="TV Mana Russkiy" tvg-logo="" group-title="Международные",TV Mana Russkiy
-https://w1.manasat.com/tvmana-leste/smil:tvmana-leste.smil/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Maidan.ru" tvg-name="Майдан" tvg-logo="" group-title="Музыкальные",Майдан
 https://live-maidantv.cdnvideo.ru/maidantv/maidantv.smil/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="2413" tvg-name="МузСоюз" tvg-logo="https://epg.one/img/2413.png" group-title="Музыкальные",МузСоюз
 https://hls-tvsoyuz.cdnvideo.ru/tvsoyuz2/muzsoyuz.6fw0-58xp-acts-esy0/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="StranaFM.ru" tvg-name="Страна FM" tvg-logo="https://epg.one/img/5369.png" group-title="Музыкальные",Страна FM
-https://live-stranafm.cdnvideo.ru/stranafm/smil:stranafm.smil/playlist.m3u8
+http://live.stranafm.cdnvideo.ru/stranafm/stranafm_hd.sdp/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="4458" tvg-name="360 Новости" tvg-logo="https://epg.one/img/4458.png" group-title="Новости",360 Новости
 https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-03-srt.smil/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="2268" tvg-name="CGTN Русский" tvg-logo="https://epg.one/img/2268.png" group-title="Новости",CGTN Русский
@@ -85,6 +95,8 @@ https://cdn-euronews.akamaized.net/live/eds/euronews-ru/25071/index.m3u8
 http://osnmedia.servicecdn.ru/streams/17603_88089/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="2271" tvg-name="Известия" tvg-logo="https://epg.one/img/2271.png" group-title="Новости",Известия
 http://igi-hls.cdnvideo.ru/igi/igi_tcode/playlist.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="2032" tvg-name="Крик ТВ" tvg-logo="https://epg.one/img/2032.png" group-title="Новости",Крик ТВ
+http://cdn-01.bonus-tv.ru/kriktv_edge/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="2078" tvg-name="Мир 24" tvg-logo="https://epg.one/img/2078.png" group-title="Новости",Мир 24
 http://hls.mirtv.cdnvideo.ru/mirtv-parampublish/mir24_2500/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="334" tvg-name="Москва 24" tvg-logo="https://epg.one/img/334.png" group-title="Новости",Москва 24
@@ -105,20 +117,22 @@ http://serv30.vintera.tv:8081/sochi/sochi24_tv/playlist.m3u8
 https://live-tolknews.cdnvideo.ru/tolknews/stream/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Tiv114.ru" tvg-name="Terra Incognita" tvg-logo="" group-title="Познавательные",Terra Incognita
 http://stitch.teletarget.ru/vintera/terra/index.m3u8
-#EXTINF:-1 tvg-language="Russian" tvg-id="Tiv144.ru" tvg-name="Первый вегетарианский" tvg-logo="" group-title="Познавательные",Первый вегетарианский
-http://live-3.otcnet.ru/wfcrus/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Smotrim100Fakty.ru" tvg-name="Смотрим 100% Факты" tvg-logo="" group-title="Познавательные",Смотрим 100% Факты
-https://stream.smotrim.ru/hls2/fasttv06/playlist_3.m3u8
+https://stream.smotrim.ru/hls/fasttv06/playlist_3.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="2448" tvg-name="Союз" tvg-logo="https://epg.one/img/2448.png" group-title="Познавательные",Союз
 https://hls-tvsoyuz.cdnvideo.ru/tvsoyuz/soyuz/playlist.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="2141" tvg-name="Спас" tvg-logo="https://epg.one/img/2141.png" group-title="Познавательные",Спас
+https://tvspas.mediacdn.ru/cdn/spas/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="3ABNRussia.ru" tvg-name="Три Ангела" tvg-logo="" group-title="Познавательные",Три Ангела
-https://3abn.bozztv.com/3abn2/Rus_live/smil:Rus_live.smil/playlist.m3u8
+https://hls.tv.3angels.ru/stream.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="UniverTV.ru" tvg-name="Универ ТВ" tvg-logo="" group-title="Познавательные",Универ ТВ
 https://cdn.universmotri.ru/live/smil:univer.smil/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="VestiFM.ru" tvg-name="Вести ФМ" tvg-logo="" group-title="Радио",Вести ФМ
 https://stream.smotrim.ru/hls2/vesti_fm/playlist_4.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="GovoritMoskva.ru" tvg-name="Говорит Москва" tvg-logo="" group-title="Радио",Говорит Москва
 https://video.govoritmoskva.ru/rufm/index.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="Radio1.ru" tvg-name="Радио 1" tvg-logo="https://radiopotok.ru/f/station/512/1812.png" group-title="Радио",Радио 1
+https://stream.radio1.ru/memfs/49dee7fe-77ba-4e6b-8cdc-fa840535b242.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="RadioRossii.ru" tvg-name="Радио России" tvg-logo="" group-title="Радио",Радио России
 https://stream.smotrim.ru/hls2/radio_rus/playlist_4.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="KlukvaTV.ru" tvg-name="Клюква ТВ" tvg-logo="https://static.kion.ru/tv/channels/images/formats/BLACK_AND_WHITE_40b55fc4ef89aea4a0dff4477f5c14e7.png" group-title="Развлекательные",Клюква ТВ
@@ -137,6 +151,8 @@ https://cdn-dvr.ntv.ru/svoya_igra/tracks-v1a1/rewind-240.ts.m3u8
 https://stream.smotrim.ru/hls2/fasttv09/playlist_3.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Smotrim100k1.ru" tvg-name="Сто к одному" tvg-logo="https://cdn.smotrim.ru/photobank/prod/large/156/263/96.jpg" group-title="Развлекательные",Сто к одному
 https://stream.smotrim.ru/hls2/fasttv08/playlist_2.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="TySuper.ru" tvg-name="Ты супер !" tvg-logo="" group-title="Развлекательные",Ты супер !
+https://cdn-dvr.ntv.ru/Super/tracks-v1a1/rewind-240.ts.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Tiv138.ru" tvg-name="12 канал Омск" tvg-logo="" group-title="Региональные",12 канал Омск
 https://12channel.bonus-tv.ru/cdn/12channel/playlist_hdhigh.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Channel8International.ru" tvg-name="8 канал International" tvg-logo="" group-title="Региональные",8 канал International
@@ -147,6 +163,8 @@ http://serv25.vintera.tv:8081/test/aris/playlist.m3u8
 http://serv25.vintera.tv:8081/test/k16/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Eurasia.ru" tvg-name="Eurasia" tvg-logo="" group-title="Региональные",Eurasia
 https://infochh.trkeurasia.ru/hlsinfoch/infochhd.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="HuzurTV.ru" tvg-name="Huzur TV" tvg-logo="" group-title="Региональные",Huzur TV
+https://hls-mycdn08724960135.cdnvideo.ru/mycdn08724960135/stream1/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Leomax24.ru" tvg-name="Leomax 24" tvg-logo="" group-title="Региональные",Leomax 24
 https://tvshops.bonus-tv.ru/cdn/shop24/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="MTVVolgograd.ru" tvg-name="MTV Volgograd" tvg-logo="" group-title="Региональные",MTV Volgograd
@@ -163,8 +181,6 @@ https://tele2dvrnat01-02.cdnvideo.ru/stream/NAT_Prima/hls/index.m3u8
 https://cdn-01.bonus-tv.ru/prosveschenie_edge/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Salyam.ru" tvg-name="Salyam" tvg-logo="" group-title="Региональные",Salyam
 https://bsttv.bonus-tv.ru/cdn/salyam/playlist.m3u8
-#EXTINF:-1 tvg-language="Russian" tvg-id="ShoppingLive.ru" tvg-name="Shopping Live" tvg-logo="" group-title="Региональные",Shopping Live
-https://nonmirya7cc.a.trbcdn.net/livemaster/tzrz5_sazlypl5ot.smil/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Soyuzny.ru" tvg-name="Soyuzny" tvg-logo="https://www.mtis.by/upload/medialibrary/717/v07nk6rmf6m1mno8ujhbkcg8nstkfjgv/Slide%2016_9%20-%2050.png" group-title="Региональные",Soyuzny
 https://souzny.mediacdn.ru/cdn/souzny/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Surgut24.ru" tvg-name="Surgut 24" tvg-logo="" group-title="Региональные",Surgut 24
@@ -173,12 +189,14 @@ https://sitv.ru/vgtrk/stv.m3u8
 http://live.tkr.cdnvideo.ru/tkr/tkr.sdp/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="VitrinaTV.ru" tvg-name="Vitrina TV" tvg-logo="" group-title="Региональные",Vitrina TV
 https://live-11cinema.cdnvideo.ru/11cinema/11cinema/playlist.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="Yuvelirochka.ru" tvg-name="Yuvelirochka" tvg-logo="" group-title="Региональные",Yuvelirochka
+https://live-uvelirochka.cdnvideo.ru/uvelirochka/uvelirochka_720p3/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="5816" tvg-name="Аист" tvg-logo="https://epg.one/img/5816.png" group-title="Региональные",Аист
 http://live2-aisttv.cdnvideo.ru/aisttv2/aisttv.sdp/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Arktika24.ru" tvg-name="Арктика 24" tvg-logo="" group-title="Региональные",Арктика 24
 https://live-gtrk.smotrim.ru/vgtrk/arhangelsk/arktika24-hd/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Arkhyz24.ru" tvg-name="Архыз 24" tvg-logo="https://epg.one/img/2157.png" group-title="Региональные",Архыз 24
-https://live.mediacdn.ru/sr1/arhis24/playlist_hdhigh.m3u8
+https://live.mediacdn.ru/sr1/arhis24/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Asino.ru" tvg-name="Асино-ТВ" tvg-logo="" group-title="Региональные",Асино-ТВ
 https://dvhome.ru/hls/tv.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Tiv137.ru" tvg-name="БСТ Братск" tvg-logo="" group-title="Региональные",БСТ Братск
@@ -187,18 +205,20 @@ http://bst.bratsk.ru/hls/bst2/index.m3u8
 https://live-gtrk.smotrim.ru/vgtrk/ufa/bashkortostan24-hd/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="2417" tvg-name="Большая Азия" tvg-logo="https://epg.one/img/2417.png" group-title="Региональные",Большая Азия
 https://live-bigasia.cdnvideo.ru/bigasia/bigasia.smil/playlist.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="Vetta24.ru" tvg-name="Ветта 24" tvg-logo="" group-title="Региональные",Ветта 24
+http://serv24.vintera.tv:8081/vetta/vetta_office/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="VmesteRF.ru" tvg-name="Вместе РФ" tvg-logo="" group-title="Региональные",Вместе РФ
 https://qcpdqumitwf.a.trbcdn.net/livemastersrt/pr4mw_lvie-vmesterf-srt.smil/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Volgograd24.ru" tvg-name="Волгоград 24" tvg-logo="" group-title="Региональные",Волгоград 24
 https://live-gtrk.smotrim.ru/vgtrk/volgograd/volgograd24-hd/index.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="Tiv121.ru" tvg-name="Волжский Плюс" tvg-logo="" group-title="Региональные",Волжский Плюс
+http://flussonic.powernet.com.ru/volplus/tracks-v1a1/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Vostok24.ru" tvg-name="Восток 24" tvg-logo="https://epg.one/img/7705.png" group-title="Региональные",Восток 24
 https://live-gtrk.smotrim.ru/vgtrk/vladivostok/vostok24-hd/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="GuberniaSamara.ru" tvg-name="Губерния Самара" tvg-logo="" group-title="Региональные",Губерния Самара
 http://live.guberniatv.cdnvideo.ru/guberniatv/guberniatv.sdp/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Tiv106.ru" tvg-name="ДимГрад 24" tvg-logo="" group-title="Региональные",ДимГрад 24
 https://live-3.otcnet.ru/dimgrad/index.m3u8
-#EXTINF:-1 tvg-language="Russian" tvg-id="Glazov.ru" tvg-name="Жизнь Глазова" tvg-logo="" group-title="Региональные",Жизнь Глазова
-http://yellow.garant.tv/glazov24/stream.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Zapad24.ru" tvg-name="Запад 24" tvg-logo="" group-title="Региональные",Запад 24
 https://live-gtrk.smotrim.ru/vgtrk/kaliningrad/zapad24-hd/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="4661" tvg-name="Звезда Плюс" tvg-logo="https://epg.one/img/4661.png" group-title="Региональные",Звезда Плюс
@@ -215,16 +235,16 @@ https://serv25.vintera.tv/kaleidoscop/kaleidoscop_sd/playlist.m3u8
 https://stitch.teletarget.ru/api/v1/hls/504/158/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="TelekanalKrasnodar.ru" tvg-name="Краснодар" tvg-logo="" group-title="Региональные",Краснодар
 https://live-tvkrasnodar.cdnvideo.ru/tvkrasnodar/tvkrasnodar.sdp/playlist.m3u8
-#EXTINF:-1 tvg-language="Russian" tvg-id="Tiv126.ru" tvg-name="Культ Медиа ТВ (Астрахань)" tvg-logo="" group-title="Региональные",Культ Медиа ТВ (Астрахань)
-https://streaming.astrakhan.ru/telplushd/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Ministerstvoidey.ru" tvg-name="Министерство идей" tvg-logo="https://minidey.ru/media/images/minidey_banner.png" group-title="Региональные",Министерство идей
 https://live-minidey.cdnvideo.ru/minidey-srt/minidey/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="MirBelogorya.ru" tvg-name="Мир Белогорья" tvg-logo="https://epg.one/img/5830.png" group-title="Региональные",Мир Белогорья
-http://stream.tvbelgorod.ru:8080/mirbelogorya/index.m3u8
+http://mirbelogorya.ru:8080/mirbelogorya/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Tiv141.ru" tvg-name="Мордовия 24" tvg-logo="" group-title="Региональные",Мордовия 24
 https://live-mordovia24.cdnvideo.ru/mordovia24/streamtr/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="2308" tvg-name="Москва Доверие" tvg-logo="https://epg.one/img/2308.png" group-title="Региональные",Москва Доверие
 https://stream.smotrim.ru/hls2/doverie/playlist_3.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="NNTV.ru" tvg-name="ННТВ" tvg-logo="" group-title="Региональные",ННТВ
+http://live-nntv2.cdnvideo.ru/nntv2/cfd99gu0ai_nntv_tv/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="1732" tvg-name="Надежда" tvg-logo="https://epg.one/img/1732.png" group-title="Региональные",Надежда
 https://tvhope.cdnvideo.ru/tvhope-pull/tvhope_1/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="NizhniyNovgorod24.ru" tvg-name="Нижний Новгород 24" tvg-logo="" group-title="Региональные",Нижний Новгород 24
@@ -239,6 +259,8 @@ https://www.omsk-kprf.ru/hls/stream.m3u8
 https://tv-streaming.bsh.ru:21938/probusiness/probusiness.stream/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="2297" tvg-name="Продвижение" tvg-logo="https://epg.one/img/2297.png" group-title="Региональные",Продвижение
 http://origin5.mediacdn.ru/live/prodvizhenie_new/index.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="Dagestan.ru" tvg-name="РГВК Дагестан" tvg-logo="https://epg.one/img/7710.png" group-title="Региональные",РГВК Дагестан
+https://dagestan.mediacdn.ru/cdn/dagestan/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Ramenskoe.ru" tvg-name="Раменское ТВ" tvg-logo="" group-title="Региональные",Раменское ТВ
 https://e10-ll.facecast.net/rtv/0.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Samara24.ru" tvg-name="Самара 24" tvg-logo="https://epg.one/img/7694.png" group-title="Региональные",Самара 24
@@ -247,6 +269,8 @@ https://live-gtrk.smotrim.ru/vgtrk/samara/samara24-hd/index.m3u8
 https://tv.samaragis.ru/new/new/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="690" tvg-name="Санкт-Петербург" tvg-logo="https://epg.one/img/690.png" group-title="Региональные",Санкт-Петербург
 https://stream.smotrim.ru/hls2/ext_spbtv/playlist_5.m3u8
+#EXTINF:-1 tvg-language="Russian" tvg-id="SvoyoTV.ru" tvg-name="Своё ТВ" tvg-logo="https://epg.one/img/11704.png" group-title="Региональные",Своё ТВ
+https://svoetv.mediacdn.ru/cdn/svoetv/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Sibir24.ru" tvg-name="Сибирь 24" tvg-logo="https://epg.one/img/9079.png" group-title="Региональные",Сибирь 24
 https://live-gtrk.smotrim.ru/vgtrk/krasnoyarsk/sibir24-hd/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="S1.ru" tvg-name="Сургут 1" tvg-logo="https://epg.one/img/6792.png" group-title="Региональные",Сургут 1
@@ -255,36 +279,30 @@ https://sitv.ru/hls/stv.m3u8
 https://sitv.ru/hls/s86.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="TVBRICSRussian.ru" tvg-name="ТВ БРИКС" tvg-logo="" group-title="Региональные",ТВ БРИКС
 https://rusbrics.mediacdn.ru/cdn/brics/russian/playlist.m3u8
-#EXTINF:-1 tvg-language="Russian" tvg-id="Teleos1.ru" tvg-name="ТЕЛЕОС 1" tvg-logo="" group-title="Региональные",ТЕЛЕОС 1
-https://zrnr369ssda.a.trbcdn.net/livemaster/rpwpuqsjap_tvstv/tracks-v1a1/mono.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Ural24.ru" tvg-name="Урал 24" tvg-logo="" group-title="Региональные",Урал 24
 https://live-gtrk.smotrim.ru/vgtrk/chelyabinsk/ural24-hd/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Channel4.ru" tvg-name="Четвёртый канал" tvg-logo="" group-title="Региональные",Четвёртый канал
 http://tele2dvrnat01-02.cdnvideo.ru/stream/NAT_EKB1/hls/1024x576@2024/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Tiv134.ru" tvg-name="Эхо ТВ 24 (Новоуральск)" tvg-logo="" group-title="Региональные",Эхо ТВ 24 (Новоуральск)
-http://stream.novouralsk-news.ru/echotv24/echotv24-576p.m3u8
+http://stream.novouralsk-news.ru/echotv24/live.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="4640" tvg-name="Югра" tvg-logo="https://epg.one/img/4640.png" group-title="Региональные",Югра
 https://live-ugratv.cdnvideo.ru/ugratv/ugratv/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="YaPervyy.ru" tvg-name="ЯПервый" tvg-logo="https://epg.one/img/88051.png" group-title="Региональные",ЯПервый
 https://yaroslavl.mediacdn.ru/cdn/pervyaroslavsk/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Yakutiya24.ru" tvg-name="Якутия 24" tvg-logo="" group-title="Региональные",Якутия 24
 https://live-saha.cdnvideo.ru/saha2/yak24rtmp_live.smil/playlist.m3u8
-#EXTINF:-1 tvg-language="Russian" tvg-id="FONTV.ru" tvg-name="FON TV" tvg-logo="https://play-lh.googleusercontent.com/J0YeRB884koVfecR2mp43Y2mbNtRVTSSOiq2U1gkITJ9IxzIM4VA71Rqbh3UlREI4mCnlxGHm4wxoujt5ZH1AQ" group-title="Спорт",FON TV
-https://fontvlive.mediacdn.ru/stream/fontv/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Tiv119.ru" tvg-name="Астрахань.Ru Sport" tvg-logo="" group-title="Спорт",Астрахань.Ru Sport
-https://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8
+http://streaming.astrakhan.ru/astrakhanrusporthd/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="Tiv128.ru" tvg-name="Овертайм ТВ" tvg-logo="" group-title="Спорт",Овертайм ТВ
 http://live.overtime26.ru/app/potok/playlist.m3u8
-#EXTINF:-1 tvg-language="Russian" tvg-id="Tiv107.ru" tvg-name="Спортивный" tvg-logo="" group-title="Спорт",Спортивный
-http://live-3.otcnet.ru/sportivny/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="2265" tvg-name="360°" tvg-logo="https://epg.one/img/2265.png" group-title="Федеральные",360°
-https://cdn-evacoder-tv.facecast.io/evacoder_hls_hi/CkxfR1xNUAJwTgtXTBZTAJli/index.m3u8
+https://live-vgtrksmotrim.cdnvideo.ru/vgtrksmotrim/smotrim-live-04-srt.smil/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="405" tvg-name="Звезда" tvg-logo="https://epg.one/img/405.png" group-title="Федеральные",Звезда
 https://tvchannelstream1.tvzvezda.ru/cdn/tvzvezda/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="162" tvg-name="НТВ" tvg-logo="https://epg.one/img/162.png" group-title="Федеральные",НТВ
-https://cdn-dvr.ntv.ru/ntv0_hd/index.m3u8
+https://cdn.ntv.ru/ntv0/playlist.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="711" tvg-name="Россия 1" tvg-logo="https://epg.one/img/711.png" group-title="Федеральные",Россия 1
-https://live-gtrk.smotrim.ru/vgtrk/0/russia1-hd/index.m3u8
+https://stream.smotrim.ru/hls2/russia_hd/playlist_6.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="187" tvg-name="Россия К" tvg-logo="https://epg.one/img/187.png" group-title="Федеральные",Россия К
 https://live.smotrim.ru/vgtrk/0/kultura-hd/index.m3u8
 #EXTINF:-1 tvg-language="Russian" tvg-id="649" tvg-name="ТВ Центр" tvg-logo="https://epg.one/img/649.png" group-title="Федеральные",ТВ Центр
